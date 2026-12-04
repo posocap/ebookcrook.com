@@ -933,6 +933,10 @@ export default {
     if (path === "/favicon.png" || path === "/favicon.ico") {
       return faviconResponse();
     }
+    // AdSense ads.txt: authorizes our publisher ID so AdSense can show ads.
+    if (path === "/ads.txt") {
+      return new Response("google.com, pub-6732133231424160, DIRECT, f08c47fec0942fa0\n", { headers: { "content-type": "text/plain", "cache-control": "public, max-age=3600" } });
+    }
     let html;
     let status = 200;
     if (path === "/" || path === "/index.html") {
