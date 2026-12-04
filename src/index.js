@@ -21,7 +21,7 @@
 // paper cream #FFF8E7, Differentia gold #C9A227, deep gold #7A600A,
 // amber #D97706, deep crimson #9B1C1C, ink #1F2937. No green, no blue.
 // Newsletter signup = Sun Magazine + Lit Hub modal overlay, same as
-// 3rdren.com. Crew signup is live via the Substack embed.
+// 3rdren.com. Crew signup PAUSED Dec 4 (Ason) — Substack embed removed, notice shown instead.
 // DATA RULES: the 4 launch titles are REAL, with real info only. No
 // invented prices, review counts or retailer links for them. Amazon links
 // are Amazon SEARCH links for the title (no product URL invented). Where a
@@ -416,6 +416,7 @@ h2 .gold{color:var(--golddeep)}
 .wanted button{background:var(--crimson);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.18em;text-transform:uppercase;border:0;padding:.8rem 1.6rem;cursor:pointer;font-size:1.05rem;width:100%}
 .wanted .fine{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--taupe);letter-spacing:.06em;margin-top:.7rem;text-align:center}
 .fine{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--taupe);letter-spacing:.06em;margin-top:.7rem}
+.soon-note{font-family:var(--display);font-weight:700;letter-spacing:.05em;text-align:center;border:2px solid var(--gold);background:var(--paper);color:var(--ink);padding:1rem 1.25rem;margin:0}
 /* ---------- break-in (authors blueprint) ---------- */
 .blueprint{margin:3rem -1.25rem 0;background:var(--soot);color:var(--cream);padding:2.5rem 1.25rem;border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
 .blueprint .secnum{color:var(--gold)}
@@ -473,9 +474,11 @@ const NAV = (page) => `<nav><a class="mark" href="/">ebookcrook<small>EST. 2026 
 
 const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a></p><p>ebookcrook — Skyline Heist. Reader logins, the daily email backend and author payments are on the way.</p></footer>`;
 
+// Signup paused Dec 4, 2026 (Ason): the Substack embed clashed with the
+// design (Substack's own blue styling + old icon). No form that submits
+// nowhere, no fake signup — just this notice until signup returns prettied up.
 const SIGNUP_FORM = (id) => `<div class="crew-embed" id="${id}">
-  <iframe src="https://ebookcrook.substack.com/embed" width="100%" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no"></iframe>
-  <p class="fine">Unsubscribe anytime.</p>
+  <p class="soon-note">The daily Heist email launches soon — check back here.</p>
 </div>`;
 const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-modal="true" aria-label="Join the crew">
   <div class="modal">
