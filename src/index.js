@@ -557,16 +557,13 @@ const NAV = `<nav><a class="mark" href="/">ebookcrook</a><div class="links"><a h
 
 const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a></p><p>ebookcrook v1 draft — static preview. Logins, the daily email backend and author payments come next.</p></footer>`;
 
-// Signup forms submit NOWHERE yet — front-end only in this draft.
-// The Supabase/email backend lands after Ason sees the draft. On submit we show the crew
-// confirmation message in place; nothing is sent or stored.
-const SIGNUP_FORM = (id) => `<form class="crew-form" id="${id}" method="post" action="#">
-  <label for="${id}-email">Email address</label><br>
-  <input type="email" id="${id}-email" name="email" required placeholder="you@example.com" autocomplete="email">
-  <div class="genres">${GENRES.map((g) => `<label><input type="checkbox" name="genre" value="${esc(g)}"> ${esc(g)}</label>`).join("")}</div>
-  <button type="submit">Join the crew</button>
-  <p class="fine">One email a day, matched to your genres. Free forever. Unsubscribe anytime.</p>
-</form>`;
+// Crew signup is live via Substack (ebookcrook.substack.com) — the embed
+// collects the email; the old front-end-only form submitted nowhere.
+// Width 100% (not 480) so it fits the crew modal as well as the page.
+const SIGNUP_FORM = (id) => `<div class="crew-embed" id="${id}">
+  <iframe src="https://ebookcrook.substack.com/embed" width="100%" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no"></iframe>
+  <p class="fine">Free forever. Unsubscribe anytime.</p>
+</div>`;
 
 const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-modal="true" aria-label="Join the crew">
   <div class="modal">
@@ -613,8 +610,8 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
   if (document.body && document.body.dataset.page === 'home') {
     setTimeout(function () { if (!placeholder || !placeholder.classList.contains('open')) openModal(); }, 8000);
   }
-  // Front-end only: the form submits nowhere yet (no Supabase/email backend in
-  // this static draft). Show the crew confirmation in place.
+  // Front-end only: the authors Break In form submits nowhere yet (no backend
+  // in this static draft). Show the confirmation in place.
   document.querySelectorAll('.crew-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
