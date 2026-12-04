@@ -599,7 +599,7 @@ table.retail td:first-child{font-weight:800;text-transform:uppercase;letter-spac
 .signup label{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
 .signup input[type=email],.signup input[type=text],.signup textarea,.signup select{font:inherit;padding:.6rem .8rem;border:1px solid #C9BFA9;border-radius:2px;width:100%;max-width:26rem;background:#fff;margin:.3rem 0 .8rem}
 .signup button{background:var(--crimson);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.18em;text-transform:uppercase;border:0;padding:.8rem 1.6rem;cursor:pointer;font-size:1.05rem;margin-top:.75rem}
-/* ---------- modals (crew + placeholder) ---------- */
+/* ---------- modals (crew) ---------- */
 .modal-backdrop{position:fixed;inset:0;background:rgba(14,14,17,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
 .modal-backdrop.open{display:flex}
 .modal{background:var(--paper);border:3px double var(--gold);max-width:26rem;width:100%;padding:2rem 1.75rem;position:relative}
@@ -630,26 +630,8 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
     ${SIGNUP_FORM("crew-modal-form")}
   </div>
 </div>
-<div class="modal-backdrop" id="placeholder-modal" role="dialog" aria-modal="true" aria-label="Coming soon">
-  <div class="modal">
-    <button class="x" type="button" data-close-placeholder aria-label="Close">&times;</button>
-    <h2>Coming soon</h2>
-    <p>This site is just a placeholder for now — we'll be right back.</p>
-  </div>
-</div>
 <script>
 (function () {
-  // Placeholder notice (Ason, Dec 3 evening): shows on load on every page
-  // until dismissed. X button or click-outside closes it.
-  var placeholder = document.getElementById('placeholder-modal');
-  function closePlaceholder() { if (placeholder) placeholder.classList.remove('open'); }
-  if (placeholder) {
-    placeholder.classList.add('open');
-    placeholder.addEventListener('click', function (e) { if (e.target === placeholder) closePlaceholder(); });
-    document.querySelectorAll('[data-close-placeholder]').forEach(function (el) {
-      el.addEventListener('click', closePlaceholder);
-    });
-  }
   // Lit Hub-style modal overlay, same pattern as 3rdren.com.
   var modal = document.getElementById('crew-modal');
   function openModal() { if (modal) modal.classList.add('open'); }
@@ -661,11 +643,10 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
     el.addEventListener('click', closeModal);
   });
   if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closePlaceholder(); } });
-  // Auto-open ~8 seconds after load, Home only (body[data-page="home"]) —
-  // and only if the placeholder notice has already been dismissed.
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); } });
+  // Auto-open ~8 seconds after load, Home only (body[data-page="home"]).
   if (document.body && document.body.dataset.page === 'home') {
-    setTimeout(function () { if (!placeholder || !placeholder.classList.contains('open')) openModal(); }, 8000);
+    setTimeout(openModal, 8000);
   }
   // Front-end only: the authors Break In form submits nowhere yet (no backend
   // in this static draft). Show the confirmation in place.
