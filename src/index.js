@@ -625,7 +625,11 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
 })();
 </script>`;
 
-function layout(title, body, page, extraHead = "") {
+// Google AdSense (ca-pub-6732133231424160) — sitewide, on every page.
+const ADSENSE = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6732133231424160"
+     crossorigin="anonymous"></script>`;
+
+function layout(title, body, page, extraHead = ADSENSE) {
   return `<!doctype html>
 <html lang="en">
 <head>
