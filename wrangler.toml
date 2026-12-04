@@ -2,12 +2,14 @@ name = "ebookcrook-com"
 main = "src/index.js"
 compatibility_date = "2026-12-03"
 
-# Deploy: wrangler deploy
-# Routes (live, set via Cloudflare API — same pattern as peikoff.si):
-#   www.ebookcrook.com/*  and  ebookcrook.com/*  -> ebookcrook-com
+# v1 front-end DRAFT (static, Dec 3, 2026) — NOT deployed, NOT pushed.
+# No backend, no auth, no commerce yet: logins / Supabase / email backend /
+# payments land in v1 proper, after Ason sees this draft.
+# Backend direction (Dec 3 evening): Supabase Auth (Google + GitHub +
+# email), same pattern as peikoff.net — planned once the project ref lands.
+# A D1 database named "ebookcrook" exists (uuid
+# b1ec0836-fdce-4e09-92ed-ed76f8643264) — HOLD: do NOT add a D1 binding or
+# wire anything to it; Supabase is the backend direction.
+# Routes (add after first deploy, once the zone is serving):
+#   ebookcrook.com/*  and  www.ebookcrook.com/*
 # www is canonical; apex redirects to www (handled in src/index.js).
-# D1 binding comes later, when the ebookcrook D1 database is created:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "ebookcrook"
-# database_id = "<to fill in>"
