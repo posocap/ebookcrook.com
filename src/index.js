@@ -1,9 +1,11 @@
 // ebookcrook-com — Worker for ebookcrook.com (v1 front-end DRAFT, Dec 3, 2026).
 // STATIC DRAFT ONLY: no backend, no auth, no commerce, no signup backend yet.
 // BACKEND DIRECTION (Ason, Dec 3 evening): Supabase, same pattern as
-// peikoff.net — Supabase Auth with Google + GitHub + email providers.
-// Auth/data layer is planned on Supabase Auth once the project ref lands
-// (project creation underway from the main chat). A D1 database named
+// peikoff.net — Supabase Auth with FOUR providers: email/password, Google,
+// Microsoft, GitHub (Ason doesn't like Google much — offer all four).
+// Project "ebookcrook", ref ecbqbvicfamkiahapguk, is created; provider setup
+// in the dashboard is underway from the main chat — do NOT duplicate it.
+// A D1 database named
 // "ebookcrook" was created Dec 3 evening (uuid
 // b1ec0836-fdce-4e09-92ed-ed76f8643264) — HOLD: do NOT wire auth or data to
 // D1; Supabase is now the backend direction. Logins, Supabase wiring, the
