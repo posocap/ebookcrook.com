@@ -45,83 +45,10 @@ const GENRES = [
 // content ratings: Book Cave style. Levels: none | mild | moderate | graphic
 // (language: none | mild | strong; sex: none | mild | explicit)
 const BOOKS = [
-  // ---- REAL launch titles (real info only) ----
-  {
-    slug: "post-socialist-capitalism",
-    title: "Post-socialist Capitalism",
-    author: "Ason Peikoff",
-    genre: "Philosophy/Economics",
-    real: true,
-    price: 2.99,
-    listPrice: null, // list price not verified — do not invent one
-    reviews: null, // review count not verified — do not invent one
-    stars: null,
-    blurb:
-      "The rise of enlightened individualism — Ason's case for a capitalism after socialism, and the moral philosophy behind it.",
-    content: { violence: "none", language: "none", sex: "none" },
-    verified: "2 hours ago",
-    tag: "FIRST HEIST",
-    note: "AuthorsXP Daily Deal — promo ends Dec 11, 2026.",
-    amazon:
-      "https://www.amazon.com/s?k=Post-socialist+Capitalism+Ason+Peikoff",
-  },
-  {
-    slug: "ninety-three",
-    title: "Ninety-Three",
-    author: "Victor Hugo · Third Renaissance Books",
-    genre: "Historical Fiction",
-    real: true,
-    price: 0,
-    listPrice: null,
-    reviews: null,
-    stars: null,
-    blurb:
-      "Victor Hugo's novel of the French Revolution — free with email signup, from Third Renaissance Books. The lead magnet that starts the crew.",
-    content: { violence: "moderate", language: "none", sex: "none" },
-    verified: "1 hour ago",
-    tag: "FREE LOOT",
-    note: "FREE with email signup at Third Renaissance Books.",
-    amazon: "https://www.3rdren.com/",
-    amazonLabel: "Steal it free at 3rdren.com",
-  },
-  {
-    slug: "calumet-k",
-    title: "Calumet K",
-    author: "Third Renaissance Books reprint",
-    genre: "Fiction",
-    real: true,
-    price: null, // no price shown — "price coming soon"
-    listPrice: null,
-    reviews: null,
-    stars: null,
-    blurb:
-      "A lost classic, back in print from Third Renaissance Books. Full details and price coming soon.",
-    content: { violence: "none", language: "none", sex: "none" },
-    verified: "3 hours ago",
-    tag: "COMING SOON",
-    note: "Price coming soon.",
-    amazon: null,
-  },
-  {
-    slug: "monna-vanna",
-    title: "Monna Vanna",
-    author: "Third Renaissance Books reprint",
-    genre: "Literary Fiction",
-    real: true,
-    price: null,
-    listPrice: null,
-    reviews: null,
-    stars: null,
-    blurb:
-      "A lost classic, back in print from Third Renaissance Books. Full details and price coming soon.",
-    content: { violence: "none", language: "none", sex: "none" },
-    verified: "3 hours ago",
-    tag: "COMING SOON",
-    note: "Price coming soon.",
-    amazon: null,
-  },
 
-  // ---- SAMPLE deals (invented for the draft — always marked SAMPLE) ----
+  // ---- SAMPLE deals only (invented for the draft — always marked SAMPLE) ----
+  // Ason's TRB books were removed Dec 4, 2026 — his books are NOT for this
+  // site. Real non-TRB deals replace these samples as authors break in.
   {
     slug: "the-clockwork-heist",
     title: "The Clockwork Heist",
@@ -139,24 +66,6 @@ const BOOKS = [
     tag: "SAMPLE",
     note: "",
     amazon: "https://www.amazon.com/s?k=The+Clockwork+Heist+Mara+Ellison",
-  },
-  {
-    slug: "a-study-in-scarlet-ink",
-    title: "A Study in Scarlet Ink",
-    author: "D. P. Whitfield",
-    genre: "Mystery/Thriller",
-    real: false,
-    price: 0,
-    listPrice: 3.99,
-    reviews: 3412,
-    stars: 4.5,
-    blurb:
-      "A forged manuscript, a dead rare-book dealer, and a detective who reads people like first editions.",
-    content: { violence: "mild", language: "mild", sex: "none" },
-    verified: "22 minutes ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=A+Study+in+Scarlet+Ink+Whitfield",
   },
   {
     slug: "the-duchess-deal",
@@ -193,24 +102,6 @@ const BOOKS = [
     tag: "SAMPLE",
     note: "",
     amazon: "https://www.amazon.com/s?k=Empires+of+Dust+Tomas+Reyes",
-  },
-  {
-    slug: "the-silent-orchard",
-    title: "The Silent Orchard",
-    author: "June Okafor",
-    genre: "Literary Fiction",
-    real: false,
-    price: 0,
-    listPrice: 4.99,
-    reviews: 467,
-    stars: 4,
-    blurb:
-      "Three sisters return to the family orchard to decide what to keep, what to sell, and what to finally say out loud.",
-    content: { violence: "none", language: "none", sex: "none" },
-    verified: "1 hour ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=The+Silent+Orchard+June+Okafor",
   },
   {
     slug: "how-to-steal-a-startup",
@@ -267,24 +158,6 @@ const BOOKS = [
     amazon: "https://www.amazon.com/s?k=Murder+at+the+Book+Fair+Lindqvist",
   },
   {
-    slug: "letters-from-the-front",
-    title: "Letters from the Front",
-    author: "Elias Moreau",
-    genre: "Historical Fiction",
-    real: false,
-    price: 0,
-    listPrice: 2.99,
-    reviews: 1340,
-    stars: 4.5,
-    blurb:
-      "A century of letters between a soldier and the sister he left behind — and the secret neither of them ever posted.",
-    content: { violence: "moderate", language: "none", sex: "none" },
-    verified: "3 hours ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=Letters+from+the+Front+Elias+Moreau",
-  },
-  {
     slug: "the-philosophers-heist",
     title: "The Philosophers' Heist",
     author: "Nadia Voss",
@@ -301,24 +174,6 @@ const BOOKS = [
     tag: "SAMPLE",
     note: "",
     amazon: "https://www.amazon.com/s?k=The+Philosophers+Heist+Nadia+Voss",
-  },
-  {
-    slug: "love-in-lowercase",
-    title: "Love in Lowercase",
-    author: "Sofia Marchetti",
-    genre: "Romance",
-    real: false,
-    price: 0,
-    listPrice: 3.99,
-    reviews: 1755,
-    stars: 4,
-    blurb:
-      "A copy editor and a romance novelist keep correcting each other's work — and each other's hearts — one red pen at a time.",
-    content: { violence: "none", language: "mild", sex: "mild" },
-    verified: "4 hours ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=Love+in+Lowercase+Sofia+Marchetti",
   },
   {
     slug: "the-last-librarian",
@@ -358,18 +213,18 @@ const BOOKS = [
   },
 ];
 
-// The 22 offering types from the brief (Dec 3). Pricing is TBD everywhere —
+// The 21 offering types from the brief (Dec 3, Permafree dropped Dec 4). Pricing is TBD everywhere —
 // no price is shown or implied for any ebookcrook offering on this site.
 const OFFERINGS_READERS = [
   ["Daily email Featured Deal", "Genre-targeted, editorially curated — one book, one day, in the daily Heist email."],
-  ["Free Book of the Day / whole-list Featured slot", "One book takes the whole list for the day."],
+  ["Book of the Day / whole-list Featured slot", "One book takes the whole list for the day."],
   ["Personalized daily deals", "Pick your genres and your store (Kindle, Nook, Kobo, Apple) — get only matching deals."],
   ["Wishlist + price-drop alerts", "Save a book, get told the moment its price drops. Price verified, timestamped."],
-  ["Free catalog listing / browse + search", "Ongoing discovery, not just promo day — browse the whole loot shelf."],
-  ["Genre browse + price filters", "Free, $0.99, under $2.99, under $5 — filter the heist your way."],
+  ["Catalog listing / browse + search", "Ongoing discovery, not just promo day — browse the whole loot shelf."],
+  ["Genre browse + price filters", "$0.99, under $2.99, under $5 — filter the heist your way."],
   ["New-release announcements", "Hear about new books from authors you follow, the day they land."],
-  ["Direct-download deals", "Free ebooks direct from the author or publisher (EPUB/MOBI), often for a newsletter signup — plus bonus novellas and previews."],
-  ["Audiobook deals", "Free and discounted audiobooks alongside the ebooks."],
+  ["Direct-download deals", "Ebooks direct from the author or publisher (EPUB/MOBI), often for a newsletter signup — plus bonus novellas and previews."],
+  ["Audiobook deals", "Discounted audiobooks alongside the ebooks."],
   ["Content ratings", "Movie-style ratings on every book — violence, language, sex — so you know what you're stealing."],
   ["Giveaways / contests", "Book giveaways and shopping-spree draws for the crew."],
   ["Reader merch shop", "Book-lover tees, totes, and mugs for the crew."],
@@ -381,7 +236,6 @@ const OFFERINGS_AUTHORS = [
   ["Price Drops page pin", "Extra-visibility pin on the Price Drops page."],
   ["Author profile + follow alerts", "Readers follow you and get new-release and preorder alerts."],
   ["Author of the Day / interview", "Featured-author spotlight and interview."],
-  ["Permafree feature", "Permanent free-book listing for your permafree title."],
   ["Dedicated email blast", "A whole-list solo email for one book."],
   ["New in Kindle Unlimited", "Feature for books newly in Kindle Unlimited."],
   ["Author storefront / direct sales", "Sell print and ebook direct, keep your readers' emails, daily payouts, print-on-demand."],
@@ -396,7 +250,7 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 function money(n) {
-  return n === 0 ? "FREE" : "$" + n.toFixed(2);
+  return "$" + n.toFixed(2);
 }
 function savePct(b) {
   if (b.price == null || b.listPrice == null) return null;
@@ -435,7 +289,7 @@ function bookCard(b, i) {
     ? `<span class="stamp gold">${esc(b.tag)}</span>`
     : `<span class="stamp">SAMPLE</span>`;
   return `<article class="case book" data-genre="${esc(b.genre)}" data-price="${
-    b.price == null ? "soon" : b.price === 0 ? "free" : b.price <= 0.99 ? "099" : b.price < 2.99 ? "under299" : "over"
+    b.price == null ? "soon" : b.price <= 0.99 ? "099" : b.price < 2.99 ? "under299" : "over"
   }" data-violence="${esc(b.content.violence)}" data-language="${esc(b.content.language)}" data-sex="${esc(b.content.sex)}">
   <div class="fileno"><span>Case file ${n}</span>${stamp}</div>
   <a class="booklink" href="/book/${esc(b.slug)}">${coverHtml(b)}
@@ -451,10 +305,11 @@ function bookCard(b, i) {
 </article>`;
 }
 function genreTiles() {
-  return GENRES.map((g, i) => {
-    const n = BOOKS.filter((b) => b.genre === g).length;
-    return `<a class="vtile" href="/heist?genre=${encodeURIComponent(g)}"><span class="num">${("0" + (i + 1)).slice(-2)}</span><b>${esc(g)}</b><span>${n} ${n === 1 ? "book" : "books"} in today&rsquo;s heist</span></a>`;
-  }).join("");
+  return GENRES.filter((g) => BOOKS.some((b) => b.genre === g))
+    .map((g, i) => {
+      const n = BOOKS.filter((b) => b.genre === g).length;
+      return `<a class="vtile" href="/heist?genre=${encodeURIComponent(g)}"><span class="num">${("0" + (i + 1)).slice(-2)}</span><b>${esc(g)}</b><span>${n} ${n === 1 ? "book" : "books"} in today&rsquo;s heist</span></a>`;
+    }).join("");
 }
 
 // ---------------------------------------------------------------- layout --
@@ -614,19 +469,19 @@ table.retail td:first-child{font-weight:800;text-transform:uppercase;letter-spac
 // Nav: "For Authors" -> #breakin exactly as in the v2 draft (the Break In
 // section on the homepage). On other pages the same anchor is /#breakin so
 // it still lands on the section.
-const NAV = (page) => `<nav><a class="mark" href="/">ebookcrook<small>EST. 2026 &middot; NO BOOKS STOLEN</small></a><div class="links"><a href="/heist">Today's Heist</a><a href="/free">The Loot</a><a href="/browse">Browse</a><a href="${page === "home" ? "#breakin" : "/#breakin"}">For Authors</a><a class="join" href="#" data-open-crew>Join the crew</a></div></nav>`;
+const NAV = (page) => `<nav><a class="mark" href="/">ebookcrook<small>EST. 2026 &middot; NO BOOKS STOLEN</small></a><div class="links"><a href="/heist">Today's Heist</a><a href="/loot">The Loot</a><a href="/browse">Browse</a><a href="${page === "home" ? "#breakin" : "/#breakin"}">For Authors</a><a class="join" href="#" data-open-crew>Join the crew</a></div></nav>`;
 
 const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a></p><p>ebookcrook — Skyline Heist. Reader logins, the daily email backend and author payments are on the way.</p></footer>`;
 
 const SIGNUP_FORM = (id) => `<div class="crew-embed" id="${id}">
   <iframe src="https://ebookcrook.substack.com/embed" width="100%" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no"></iframe>
-  <p class="fine">Free forever. Unsubscribe anytime.</p>
+  <p class="fine">Unsubscribe anytime.</p>
 </div>`;
 const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-modal="true" aria-label="Join the crew">
   <div class="modal">
     <button class="x" type="button" data-close-crew aria-label="Close">&times;</button>
     <h2>Join the crew</h2>
-    <p>Get the daily Heist in your inbox — free books and $0.99 steals, matched to what you like to read.</p>
+    <p>Get the daily Heist in your inbox — $0.99 steals and deep discounts, matched to what you like to read.</p>
     ${SIGNUP_FORM("crew-modal-form")}
   </div>
 </div>
@@ -673,7 +528,7 @@ function layout(title, body, page, extraHead = ADSENSE) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} — ebookcrook</title>
-<meta name="description" content="ebookcrook: steal-worthy ebook deals, 100% legal. Daily heists on great ebooks, free and $0.99 finds.">
+<meta name="description" content="ebookcrook: steal-worthy ebook deals, 100% legal. Daily heists on great ebooks at silly prices.">
 <link rel="icon" type="image/png" href="/favicon.png">
 ${FONTS}
 <style>${CSS}</style>${extraHead}
@@ -710,10 +565,10 @@ const SKYLINE = `<svg class="skyline" viewBox="0 0 1200 120" preserveAspectRatio
     <rect x="0" y="116" width="1200" height="4" fill="#C9A227"/>
   </svg>`;
 
-const TICKER = `<div class="ticker">Price verified 16 min ago &nbsp;&middot;&nbsp; FREE &nbsp;&middot;&nbsp; $0.99 &nbsp;&middot;&nbsp; Save up to 100% &nbsp;&middot;&nbsp; 17 deals on the table today &nbsp;&middot;&nbsp; No books were stolen</div>`;
+const TICKER = `<div class="ticker">Price verified 16 min ago &nbsp;&middot;&nbsp; $0.99 &nbsp;&middot;&nbsp; Save up to 90% &nbsp;&middot;&nbsp; 9 deals on the table today &nbsp;&middot;&nbsp; No books were stolen</div>`;
 
 // The 8 Break In offers shown on the homepage, exactly as in the v2 draft.
-// (The full 22 offerings live on /authors.)
+// (The full 21 offerings live on /authors.)
 const OFFERS_HOME = [
   ["Daily email Featured Deal", "Genre-targeted, editorially curated — one book, one day, in the daily Heist email."],
   ["Self-serve ads", "Set your own budget and bid — open to any book, no editorial gate."],
@@ -731,18 +586,18 @@ function breakInSection() {
     <h2>Break <span style="color:var(--gold)">in</span></h2>
     <p class="sub">Authors are practically breaking in to list here. The plan is simple, the prices aren&rsquo;t set yet — every offering is pricing TBD.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><b>Case the joint</b><p>Look at the 22 offerings. Pick the ones that fit your book — a Featured Deal, a self-serve ad, a front-page feature, a whole-list email.</p></div>
+      <div class="step"><div class="n">1</div><b>Case the joint</b><p>Look at the 21 offerings. Pick the ones that fit your book — a Featured Deal, a self-serve ad, a front-page feature, a whole-list email.</p></div>
       <div class="step"><div class="n">2</div><b>Pick your lock</b><p>Submit your book with its price, its retailers, and its content ratings. No editorial gate on self-serve ads.</p></div>
       <div class="step"><div class="n">3</div><b>Break in</b><p>Your book goes out to the crew. Readers steal it at a silly price, you keep the sale — and the reader.</p></div>
     </div>
     <div class="offers">${OFFERS_HOME.map(([t, d]) => `<div class="offer"><b>${esc(t)}</b><p>${esc(d)}</p><span class="tbd">Pricing: TBD</span></div>`).join("")}</div>
-    <p style="margin-top:1.5rem;text-align:center"><a class="steal" style="display:inline-block" href="/authors">See all 22 offerings &rarr;</a></p>
+    <p style="margin-top:1.5rem;text-align:center"><a class="steal" style="display:inline-block" href="/authors">See all 21 offerings &rarr;</a></p>
   </section>`;
 }
 
 function homePage() {
   const featured = BOOKS.slice(0, 8);
-  const loot = BOOKS.filter((b) => b.price === 0 || b.price === 0.99).slice(0, 6);
+  const loot = BOOKS.filter((b) => b.price === 0.99).slice(0, 6);
   const body = `
 <header class="hero">
   <div class="rays"></div>
@@ -750,7 +605,7 @@ function homePage() {
     <div class="issueline">Heist No. 001 <span>&middot; December 4, 2026 &middot; Daily</span></div>
     <h1>Ebook<span class="steal">crook</span></h1>
     <div class="strapline">Deals so good, it feels like <em>stealing.</em></div>
-    <p class="sub">Every day, a new heist: great ebooks at silly prices, free finds, and $0.99 steals. It&rsquo;s not stealing. The authors still get paid.</p>
+    <p class="sub">Every day, a new heist: great ebooks at silly prices, $0.99 steals and deep discounts. It&rsquo;s not stealing. The authors still get paid.</p>
     <span class="badge">Today&rsquo;s Heist is open</span>
   </div>
   ${SKYLINE}
@@ -760,16 +615,16 @@ ${TICKER}
   <section id="heist">
     <div class="secnum">01 &mdash; Case files</div>
     <h2>Today&rsquo;s <span class="gold">Heist</span></h2>
-    <p class="sub">The day&rsquo;s best steals, filed as case files. Free books, $0.99 deals, and the four books launching the crew.</p>
+    <p class="sub">The day&rsquo;s best steals, filed as case files. $0.99 deals and deep discounts, prices verified.</p>
     <div class="rule"></div>
     <div class="grid">${featured.map(bookCard).join("")}</div>
     <p class="more"><a class="steal" style="display:inline-block" href="/heist">See the full heist &rarr;</a></p>
   </section>
 
   <section class="loot" id="loot">
-    <div class="secnum">02 &mdash; Free &amp; $0.99</div>
+    <div class="secnum">02 &mdash; $0.99 steals</div>
     <h2>The <span class="gold">Loot</span></h2>
-    <p class="sub">The free shelf and the $0.99 shelf. Take what you want — it&rsquo;s all legal, all above board, all practically stolen.</p>
+    <p class="sub">The $0.99 shelf. Take what you want — it&rsquo;s all legal, all above board, all practically stolen.</p>
     <div class="rule"></div>
     <div class="shelf">${loot.map(bookCard).join("")}</div>
   </section>
@@ -777,14 +632,14 @@ ${TICKER}
   <section class="vault" id="vault">
     <div class="secnum">03 &mdash; Case the joint</div>
     <h2>Browse the <span style="color:var(--gold)">vault</span></h2>
-    <p class="sub">Eight vaults, eight kinds of loot. Pick a door.</p>
+    <p class="sub">Seven vaults, seven kinds of loot. Pick a door.</p>
     <div class="vaultgrid">${genreTiles()}</div>
   </section>
 
   <section class="wanted" id="crew">
     <div class="kicker">Wanted &mdash; readers</div>
     <h2>Join the crew</h2>
-    <p>Get the daily Heist in your inbox — free books and $0.99 steals, matched to what you like to read. One email a day. Free forever.</p>
+    <p>Get the daily Heist in your inbox — $0.99 steals and deep discounts, matched to what you like to read. One email a day.</p>
     ${SIGNUP_FORM("crew-inline-form")}
     <p class="fine">Unsubscribe anytime. No books were stolen in the sending of this email.</p>
   </section>
@@ -801,14 +656,13 @@ function heistPage(url) {
   const cards = BOOKS.map(bookCard).join("");
   const body = `
 <main>
-  <div class="draftnote">Draft preview: ${BOOKS.filter((b) => !b.real).length} of these deals are SAMPLE data, marked SAMPLE on the card. The 4 launch books are real.</div>
+  <div class="draftnote">Draft preview: all ${BOOKS.length} deals here are SAMPLE data, marked SAMPLE on the card. Real deals replace them as authors break in.</div>
   <div class="secnum">01 &mdash; Case files</div>
   <h2>Today&rsquo;s <span class="gold">Heist</span></h2>
-  <p class="sub">Every deal on the table today — free, $0.99, and under $2.99. Prices verified, savings shown, no books stolen.</p>
+  <p class="sub">Every deal on the table today — $0.99 and under $2.99. Prices verified, savings shown, no books stolen.</p>
   <div class="rule"></div>
   <div class="filters" id="filters">
     <button data-filter-price="all" class="${price === "" ? "on" : ""}">All deals</button>
-    <button data-filter-price="free" class="${price === "free" ? "on" : ""}">FREE</button>
     <button data-filter-price="099" class="${price === "099" ? "on" : ""}">$0.99</button>
     <button data-filter-price="under299" class="${price === "under299" ? "on" : ""}">Under $2.99</button>
     <select id="genre-filter" aria-label="Filter by genre">
@@ -842,7 +696,7 @@ function heistPage(url) {
     cards.forEach(function (card) {
       var ok = true;
       if (price !== 'all') {
-        if (price === 'under299') { ok = ['free','099','under299'].indexOf(card.dataset.price) !== -1; }
+        if (price === 'under299') { ok = ['099','under299'].indexOf(card.dataset.price) !== -1; }
         else { ok = card.dataset.price === price; }
       }
       if (ok && genre) ok = card.dataset.genre === genre;
@@ -869,22 +723,19 @@ function heistPage(url) {
   return layout("Today's Heist — ebookcrook", body, "heist");
 }
 
-function freePage() {
-  const free = BOOKS.filter((b) => b.price === 0);
+function lootPage() {
+  // Was /free: renamed to /loot Dec 4 — free is not a thing on ebookcrook.
+  // The old /free address 301s to /loot (see router).
   const cheap = BOOKS.filter((b) => b.price === 0.99);
   const body = `
 <main>
-  <div class="secnum">02 &mdash; Free &amp; $0.99</div>
+  <div class="secnum">02 &mdash; $0.99 steals</div>
   <h2>The <span class="gold">Loot</span></h2>
-  <p class="sub">Free books and $0.99 steals. The shelves where the crew eats for nothing.</p>
+  <p class="sub">$0.99 steals. Less than a coffee. More than worth it.</p>
   <div class="rule"></div>
-  <h2 style="margin-top:2rem">Free &mdash; $0.00, yours to keep</h2>
-  <div class="grid" style="margin-top:1rem">${free.map(bookCard).join("")}</div>
-  <h2 style="margin-top:2.5rem">$0.99 shelf</h2>
-  <p class="sub">Less than a coffee. More than worth it.</p>
   <div class="grid">${cheap.map(bookCard).join("")}</div>
 </main>`;
-  return layout("The Loot — free & $0.99 ebooks", body, "free");
+  return layout("The Loot — $0.99 ebooks", body, "loot");
 }
 
 function browsePage() {
@@ -910,19 +761,17 @@ function browsePage() {
 }
 
 function bookPage(b) {
-  const sample = b.real
-    ? ""
-    : `<p class="draftnote">SAMPLE BOOK — invented for this draft preview. Not a real book, not a real deal.</p>`;
+  const sample = `<p class="draftnote">SAMPLE BOOK — invented for this draft preview. Not a real book, not a real deal.</p>`;
   const retailRows = [];
   if (b.amazon) {
-    retailRows.push(`<tr><td>${b.slug === "ninety-three" ? "Third Renaissance Books" : "Amazon"}</td><td><a href="${esc(b.amazon)}">${esc(b.amazonLabel || "Find it on Amazon (search)")}</a></td><td>${b.price == null ? "Price coming soon" : money(b.price)}</td></tr>`);
+    retailRows.push(`<tr><td>Amazon</td><td><a href="${esc(b.amazon)}">${esc(b.amazonLabel || "Find it on Amazon (search)")}</a></td><td>${b.price == null ? "Price coming soon" : money(b.price)}</td></tr>`);
   }
   retailRows.push(`<tr><td>Apple Books</td><td>Retailer link coming soon — not verified yet</td><td>${b.price == null ? "—" : money(b.price)}</td></tr>`);
   retailRows.push(`<tr><td>Kobo</td><td>Retailer link coming soon — not verified yet</td><td>${b.price == null ? "—" : money(b.price)}</td></tr>`);
   retailRows.push(`<tr><td>Barnes &amp; Noble</td><td>Retailer link coming soon — not verified yet</td><td>${b.price == null ? "—" : money(b.price)}</td></tr>`);
   const stealHref = b.amazon ? esc(b.amazon) : "#";
   const stealBtn = b.amazon
-    ? `<a class="steal" href="${stealHref}">${b.price === 0 ? "Steal it FREE" : "Steal it"} &rarr;</a>`
+    ? `<a class="steal" href="${stealHref}">Steal it &rarr;</a>`
     : `<span class="steal" style="opacity:.6">Steal it — price coming soon</span>`;
   const body = `
 <main>
@@ -930,7 +779,7 @@ function bookPage(b) {
   <div class="bookdetail">
     ${coverHtml(b, true)}
     <div>
-      <span class="stamp gold">${esc(b.tag)}</span> ${b.real ? "" : '<span class="stamp">SAMPLE</span>'}
+      <span class="stamp">SAMPLE</span>
       <h2 style="font-size:2rem; margin:.4rem 0 .15rem;">${esc(b.title)}</h2>
       <div class="detail-author">by ${esc(b.author)} · ${esc(b.genre)}</div>
       <p style="margin-top:1rem;">${esc(b.blurb)}</p>
@@ -962,7 +811,7 @@ function authorsPage() {
   <p class="sub">Authors are practically breaking in to list here. Every offering below is planned for ebookcrook — and every price is TBD. No price is set yet, and none is shown here.</p>
   <div class="rule"></div>
   <div class="steps" style="margin-top:0">
-    <div class="step" style="border-color:var(--golddeep)"><div class="n">1</div><b>Case the joint</b><p>Look at the 22 offerings. Pick the ones that fit your book — a Featured Deal, a self-serve ad, a front-page feature, a whole-list email.</p></div>
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">1</div><b>Case the joint</b><p>Look at the 21 offerings. Pick the ones that fit your book — a Featured Deal, a self-serve ad, a front-page feature, a whole-list email.</p></div>
     <div class="step" style="border-color:var(--golddeep)"><div class="n">2</div><b>Pick your lock</b><p>Submit your book with its price, its retailers, and its content ratings. No editorial gate on self-serve ads.</p></div>
     <div class="step" style="border-color:var(--golddeep)"><div class="n">3</div><b>Break in</b><p>Your book goes out to the crew. Readers steal it at a silly price, you keep the sale — and the reader.</p></div>
   </div>
@@ -983,7 +832,7 @@ function authorsPage() {
       <label for="bi-genre">Genre</label><br>
       <select id="bi-genre" name="genre">${GENRES.map((g) => `<option>${esc(g)}</option>`).join("")}</select><br>
       <label for="bi-price">Deal price you'd like to run</label><br>
-      <input type="text" id="bi-price" name="dealPrice" placeholder="e.g. FREE or $0.99"><br>
+      <input type="text" id="bi-price" name="dealPrice" placeholder="e.g. $0.99"><br>
       <label for="bi-blurb">One-line pitch</label><br>
       <textarea id="bi-blurb" name="blurb" rows="3" placeholder="What makes a reader steal this one?"></textarea>
       <button type="submit">Break in</button>
@@ -1003,17 +852,17 @@ function aboutPage() {
   <div class="rule"></div>
   <div class="steps" style="margin-top:0">
     <div class="step" style="border-color:var(--golddeep)"><div class="n">1</div><b>Case the joint</b><p>Browse today's heist by genre, price, and how much you save. Content ratings on every book, so you know what you're stealing.</p></div>
-    <div class="step" style="border-color:var(--golddeep)"><div class="n">2</div><b>Grab the loot</b><p>Buy from your favorite store — Amazon, Apple, Kobo, Barnes &amp; Noble. Free books and $0.99 steals, every day.</p></div>
-    <div class="step" style="border-color:var(--golddeep)"><div class="n">3</div><b>Join the crew</b><p>Get the daily heist in your inbox, matched to the genres you like. Free forever.</p></div>
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">2</div><b>Grab the loot</b><p>Buy from your favorite store — Amazon, Apple, Kobo, Barnes &amp; Noble. $0.99 steals and deep discounts, every day.</p></div>
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">3</div><b>Join the crew</b><p>Get the daily heist in your inbox, matched to the genres you like.</p></div>
   </div>
   <h2 style="margin-top:3rem">For readers</h2>
-  <p>ebookcrook is free for readers. Pick your genres, get one email a day with the deals that match, save books to a wishlist and get told when their price drops. Every price is verified and timestamped, every list price struck through, so the saving is real.</p>
+  <p>ebookcrook is open to all readers. Pick your genres, get one email a day with the deals that match, save books to a wishlist and get told when their price drops. Every price is verified and timestamped, every list price struck through, so the saving is real.</p>
   <h2 style="margin-top:2rem">For authors</h2>
-  <p>List your book in the daily Featured Deal, run self-serve ads, get a front-page feature, a social post, a dedicated email blast — or sell direct from your own storefront and keep your readers' emails. <a href="/authors">See all 22 offerings</a>. Pricing is TBD for now; nothing is set yet.</p>
+  <p>List your book in the daily Featured Deal, run self-serve ads, get a front-page feature, a social post, a dedicated email blast — or sell direct from your own storefront and keep your readers' emails. <a href="/authors">See all 21 offerings</a>. Pricing is TBD for now; nothing is set yet.</p>
   <h2 style="margin-top:2rem">Is this legal?</h2>
-  <p>Yes. No books were stolen. Every deal is a real, legal discount from the author or publisher — free books, price drops, and limited-time promotions the author chose to run. The heist is a joke. The discounts are real.</p>
+  <p>Yes. No books were stolen. Every deal is a real, legal discount from the author or publisher — price drops and limited-time promotions the author chose to run. The heist is a joke. The discounts are real.</p>
   <h2 style="margin-top:2rem">Who runs it?</h2>
-  <p>ebookcrook is from <a href="https://www.3rdren.com/">Third Renaissance Books</a>, Ason Peikoff's publisher. Launch titles: Post-socialist Capitalism, Ninety-Three, Calumet K, and Monna Vanna.</p>
+  <p>ebookcrook is from <a href="https://www.3rdren.com/">Third Renaissance Books</a>, Ason Peikoff's publisher.</p>
   <p style="margin-top:1.5rem"><a class="steal" style="display:inline-block" href="#" data-open-crew>Join the crew &rarr;</a></p>
 </main>`;
   return layout("How it works — ebookcrook", body, "about");
@@ -1063,14 +912,19 @@ export default {
     if (path === "/ads.txt") {
       return new Response("google.com, pub-6732133231424160, DIRECT, f08c47fec0942fa0\n", { headers: { "content-type": "text/plain", "cache-control": "public, max-age=3600" } });
     }
+    // /free renamed to /loot Dec 4 (free is not a thing on ebookcrook) — keep the old address working.
+    if (path === "/free") {
+      url.pathname = "/loot";
+      return Response.redirect(url.toString(), 301);
+    }
     let html;
     let status = 200;
     if (path === "/" || path === "/index.html") {
       html = homePage();
     } else if (path === "/heist") {
       html = heistPage(url);
-    } else if (path === "/free") {
-      html = freePage();
+    } else if (path === "/loot") {
+      html = lootPage();
     } else if (path === "/browse") {
       html = browsePage();
     } else if (path.startsWith("/book/")) {
