@@ -1,0 +1,13 @@
+name = "ebookcrook-com"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+
+# Deploy: wrangler deploy
+# Routes (add after first deploy, once the zone is serving):
+#   ebookcrook.com/*  and  www.ebookcrook.com/*
+# www is canonical; apex redirects to www (handled in src/index.js).
+# D1 binding comes later, when the ebookcrook D1 database is created:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "ebookcrook"
+# database_id = "<to fill in>"
