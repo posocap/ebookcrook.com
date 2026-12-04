@@ -6,8 +6,7 @@ real v1 (Supabase backend, logins, email backend, commerce) comes after.
 ## Backend direction (Ason, Dec 3 evening — do NOT rebuild for it yet)
 
 - **Supabase**, same pattern as peikoff.net: Supabase Auth with Google +
-  GitHub + email providers. Auth/data layer planned on Supabase Auth once
-  the project ref lands (project creation underway from the main chat).
+  GitHub + email providers. **Project created Dec 3 evening: org "Third Renaissance Books" (Free), project "ebookcrook", ref `ecbqbvicfamkiahapguk`, https://ecbqbvicfamkiahapguk.supabase.co, Healthy, us-east-2, Nano, Data API enabled. Dashboard: https://supabase.com/dashboard/project/ecbqbvicfamkiahapguk. No auth providers configured yet — Google + GitHub setup still to do.** Auth/data layer builds on this project after Ason sees the draft.
 - A D1 database named `ebookcrook` was created Dec 3 evening (uuid
   `b1ec0836-fdce-4e09-92ed-ed76f8643264`, verified live, 0 tables) — **HOLD:
   do NOT wire auth or data to D1**; Supabase is now the backend direction.

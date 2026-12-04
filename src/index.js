@@ -553,7 +553,7 @@ const NAV = `<nav><a class="mark" href="/">ebookcrook</a><div class="links"><a h
 const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a></p><p>ebookcrook v1 draft — static preview. Logins, the daily email backend and author payments come next.</p></footer>`;
 
 // Signup forms submit NOWHERE yet — front-end only in this draft.
-// The D1/email backend lands in v1 proper. On submit we show the crew
+// The Supabase/email backend lands after Ason sees the draft. On submit we show the crew
 // confirmation message in place; nothing is sent or stored.
 const SIGNUP_FORM = (id) => `<form class="crew-form" id="${id}" method="post" action="#">
   <label for="${id}-email">Email address</label><br>
@@ -571,8 +571,26 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
     ${SIGNUP_FORM("crew-modal-form")}
   </div>
 </div>
+<div class="modal-backdrop" id="placeholder-modal" role="dialog" aria-modal="true" aria-label="Coming soon">
+  <div class="modal">
+    <button class="x" type="button" data-close-placeholder aria-label="Close">&times;</button>
+    <h2>Coming soon</h2>
+    <p>This site is just a placeholder for now — we'll be right back.</p>
+  </div>
+</div>
 <script>
 (function () {
+  // Placeholder notice (Ason, Dec 3 evening): shows on load on every page
+  // until dismissed. X button or click-outside closes it.
+  var placeholder = document.getElementById('placeholder-modal');
+  function closePlaceholder() { if (placeholder) placeholder.classList.remove('open'); }
+  if (placeholder) {
+    placeholder.classList.add('open');
+    placeholder.addEventListener('click', function (e) { if (e.target === placeholder) closePlaceholder(); });
+    document.querySelectorAll('[data-close-placeholder]').forEach(function (el) {
+      el.addEventListener('click', closePlaceholder);
+    });
+  }
   // Lit Hub-style modal overlay, same pattern as 3rdren.com.
   var modal = document.getElementById('crew-modal');
   function openModal() { if (modal) modal.classList.add('open'); }
@@ -584,17 +602,18 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
     el.addEventListener('click', closeModal);
   });
   if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-  // Auto-open ~8 seconds after load, Home only (body[data-page="home"]).
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closePlaceholder(); } });
+  // Auto-open ~8 seconds after load, Home only (body[data-page="home"]) —
+  // and only if the placeholder notice has already been dismissed.
   if (document.body && document.body.dataset.page === 'home') {
-    setTimeout(openModal, 8000);
+    setTimeout(function () { if (!placeholder || !placeholder.classList.contains('open')) openModal(); }, 8000);
   }
-  // Front-end only: the form submits nowhere yet (no D1/email backend in
+  // Front-end only: the form submits nowhere yet (no Supabase/email backend in
   // this static draft). Show the crew confirmation in place.
   document.querySelectorAll('.crew-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      form.outerHTML = '<p><strong>You\u2019re in the crew \u2014 the first Heist lands tomorrow morning.</strong></p><p class="fine">Draft note: this signup goes nowhere yet. The daily-email backend (D1) lands in v1 proper.</p>';
+      form.outerHTML = '<p><strong>You\u2019re in the crew \u2014 the first Heist lands tomorrow morning.</strong></p><p class="fine">Draft note: this signup goes nowhere yet. The daily-email backend (Supabase) lands after Ason sees the draft.</p>';
       setTimeout(closeModal, 4000);
     });
   });
