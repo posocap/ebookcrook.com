@@ -1,35 +1,34 @@
-// ebookcrook-com — Worker for ebookcrook.com (v1 front-end DRAFT, Dec 3, 2026).
-// STATIC DRAFT ONLY: no backend, no auth, no commerce, no signup backend yet.
+// ebookcrook-com — Worker for ebookcrook.com (v2 "Skyline Heist", Dec 4, 2026).
+// Ason approved this look Dec 4 ("I love it, love it, love it") — pushed live.
+// Design: 1930s machine-age poster fused with the Differentia / Skyline
+// standard Ason set Dec 3 — poster hero with gold sunburst + skyline,
+// Big Shoulders Display headings, Libre Caslon Text body, deal cards as
+// case files, gold ticker, arched genre vault, WANTED-poster signup,
+// blueprint Break In for authors. Reader-first: Today's Heist / The Loot /
+// Browse vault / Join the Crew dominate; authors section is there but not
+// front-and-center (authors drive success, readers are what authors pay for).
 // BACKEND DIRECTION (Ason, Dec 3 evening): Supabase, same pattern as
 // peikoff.net — Supabase Auth with FOUR providers: email/password, Google,
-// Microsoft, GitHub (Ason doesn't like Google much — offer all four).
-// Project "ebookcrook", ref ecbqbvicfamkiahapguk, is created. AUTH STATUS
-// Dec 3 ~19:20 CT: email, GitHub, Microsoft ENABLED; Google BLOCKED (the
-// peikoff.net Supabase project isn't in this account — waiting on Ason for
-// the account / Google Client ID + Cloud Console callback). Do NOT show
-// Google as a working sign-in option until it lands.
-// A D1 database named
-// "ebookcrook" was created Dec 3 evening (uuid
+// Microsoft, GitHub. Project "ebookcrook", ref ecbqbvicfamkiahapguk.
+// AUTH STATUS Dec 3 ~19:20 CT: email, GitHub, Microsoft ENABLED; Google
+// BLOCKED (waiting on Ason for the Google Client ID + Cloud Console
+// callback). Do NOT show Google as a working sign-in option until it lands.
+// A D1 database named "ebookcrook" exists (uuid
 // b1ec0836-fdce-4e09-92ed-ed76f8643264) — HOLD: do NOT wire auth or data to
 // D1; Supabase is now the backend direction. Logins, Supabase wiring, the
-// email backend and payments land in v1 proper, after Ason sees this draft.
-// Do NOT deploy or push this folder without his say-so.
-// Palette (per brief): vault charcoal #1A1A1E, paper cream #FFF8E7,
-// amber gold #D97706, deep crimson #9B1C1C, ink #1F2937. No green, no blue.
-// Design fusion (per brief): mid-tier deal sites synthesized — Freebooksy,
-// BargainBooksy, Book Cave, ManyBooks, Robin Reads, Fussy Librarian,
-// eReaderIQ, Ereader News Today; BookBub is the biggest reference but NOT
-// the closest model. Newsletter signup = Sun Magazine + Lit Hub modal
-// overlay, same as 3rdren.com.
-//
-// DATA RULES (per task):
-// - The 4 launch titles are REAL, with real info only. No invented prices,
-//   review counts or retailer links for them. Amazon links are Amazon SEARCH
-//   links for the title (no product URL invented). Where a retailer link is
-//   not verified, the book links to its own /book/<slug> page instead.
-// - Every other deal row is SAMPLE data, invented for the draft, and is
-//   visibly marked SAMPLE on the card and on its book page.
-// - Pricing for ebookcrook offerings is TBD everywhere. No price invented.
+// daily email backend and author payments land after this design goes live.
+// Palette (per brief + v2 tokens): vault charcoal #1A1A1E, soot #0E0E11,
+// paper cream #FFF8E7, Differentia gold #C9A227, deep gold #7A600A,
+// amber #D97706, deep crimson #9B1C1C, ink #1F2937. No green, no blue.
+// Newsletter signup = Sun Magazine + Lit Hub modal overlay, same as
+// 3rdren.com. Crew signup is live via the Substack embed.
+// DATA RULES: the 4 launch titles are REAL, with real info only. No
+// invented prices, review counts or retailer links for them. Amazon links
+// are Amazon SEARCH links for the title (no product URL invented). Where a
+// retailer link is not verified, the book links to its own /book/<slug>
+// page instead. Every other deal row is SAMPLE data, invented for the
+// draft, and is visibly marked SAMPLE on the card and on its book page.
+// Pricing for ebookcrook offerings is TBD everywhere. No price invented.
 
 // ---------------------------------------------------------------- data ----
 const GENRES = [
@@ -416,10 +415,10 @@ function priceHtml(b) {
   if (b.price == null) return `<span class="price soon">Price coming soon</span>`;
   const pct = savePct(b);
   const list =
-    b.listPrice != null ? `<s class="list">$${b.listPrice.toFixed(2)}</s>` : "";
+    b.listPrice != null ? ` <s class="list">$${b.listPrice.toFixed(2)}</s>` : "";
   const save =
-    pct != null && pct > 0 ? `<span class="save">Save ${pct}%</span>` : "";
-  return `<span class="price">${money(b.price)}</span> ${list} ${save}`;
+    pct != null && pct > 0 ? ` <span class="seal">Save ${pct}%</span>` : "";
+  return `<span class="price">${money(b.price)}</span>${list}${save}`;
 }
 function coverHtml(b, big) {
   const initials = b.title
@@ -428,17 +427,18 @@ function coverHtml(b, big) {
     .slice(0, 2)
     .map((w) => w[0].toUpperCase())
     .join("");
-  return `<div class="cover${big ? " big" : ""}" aria-hidden="true"><span>${esc(initials)}</span></div>`;
+  return `<div class="plate${big ? " big" : ""}" aria-hidden="true"><span class="init">${esc(initials)}</span><span class="plt">${esc(b.genre)}</span></div>`;
 }
-function bookCard(b) {
-  const sample = b.real ? "" : `<span class="sample">SAMPLE</span>`;
-  const priceCls =
-    b.price === 0 ? "free" : b.price != null && b.price <= 0.99 ? "cheap" : "";
-  return `<article class="book ${priceCls}" data-genre="${esc(b.genre)}" data-price="${
+function bookCard(b, i) {
+  const n = typeof i === "number" ? i + 1 : "";
+  const stamp = b.real
+    ? `<span class="stamp gold">${esc(b.tag)}</span>`
+    : `<span class="stamp">SAMPLE</span>`;
+  return `<article class="case book" data-genre="${esc(b.genre)}" data-price="${
     b.price == null ? "soon" : b.price === 0 ? "free" : b.price <= 0.99 ? "099" : b.price < 2.99 ? "under299" : "over"
   }" data-violence="${esc(b.content.violence)}" data-language="${esc(b.content.language)}" data-sex="${esc(b.content.sex)}">
+  <div class="fileno"><span>Case file ${n}</span>${stamp}</div>
   <a class="booklink" href="/book/${esc(b.slug)}">${coverHtml(b)}
-  <span class="tag">${esc(b.tag)}</span> ${sample}
   <h3>${esc(b.title)}</h3>
   <div class="author">by ${esc(b.author)}</div>
   <p class="blurb">${esc(b.blurb)}</p></a>
@@ -451,120 +451,177 @@ function bookCard(b) {
 </article>`;
 }
 function genreTiles() {
-  return GENRES.map((g) => {
+  return GENRES.map((g, i) => {
     const n = BOOKS.filter((b) => b.genre === g).length;
-    return `<a class="tile" href="/heist?genre=${encodeURIComponent(g)}"><b>${esc(g)}</b><span>${n} ${n === 1 ? "book" : "books"} in today's heist</span></a>`;
+    return `<a class="vtile" href="/heist?genre=${encodeURIComponent(g)}"><span class="num">${("0" + (i + 1)).slice(-2)}</span><b>${esc(g)}</b><span>${n} ${n === 1 ? "book" : "books"} in today&rsquo;s heist</span></a>`;
   }).join("");
 }
 
 // ---------------------------------------------------------------- layout --
 const CSS = `
-:root { --vault:#1A1A1E; --cream:#FFF8E7; --gold:#D97706; --crimson:#9B1C1C; --ink:#1F2937; --taupe:#6B6257; --card:#FFFFFF; --line:#EADFC6; }
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:Georgia, 'Times New Roman', serif; background:var(--cream); color:var(--ink); line-height:1.55; }
-a { color:var(--ink); }
-nav { background:var(--vault); color:var(--cream); padding:.8rem 1.25rem; display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:center; justify-content:space-between; }
-nav .mark { font-size:1.05rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); text-decoration:none; font-weight:700; }
-nav .links { display:flex; flex-wrap:wrap; gap:1rem; font-family:system-ui, sans-serif; font-size:.9rem; }
-nav .links a { color:var(--cream); text-decoration:none; }
-nav .links a:hover { color:var(--gold); }
-nav .links a.join { background:var(--gold); color:#fff; padding:.35rem .9rem; border-radius:999px; font-weight:700; }
-.hero { background:var(--vault); color:var(--cream); padding:3.5rem 1.25rem 3rem; text-align:center; }
-.hero .kicker { font-size:.85rem; letter-spacing:.35em; text-transform:uppercase; color:var(--gold); font-family:system-ui, sans-serif; }
-.hero h1 { font-size:clamp(2.2rem, 7vw, 4rem); line-height:1.05; margin:.75rem 0; }
-.hero h1 em { color:var(--gold); font-style:normal; }
-.hero p { max-width:36rem; margin:0 auto; font-size:1.15rem; color:#E8E0D0; }
-.hero .badge { display:inline-block; background:var(--crimson); color:#fff; font-family:system-ui, sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.12em; padding:.35rem .8rem; border-radius:999px; margin-top:1.25rem; }
-main { max-width:60rem; margin:0 auto; padding:2.5rem 1.25rem 3rem; }
-h2 { font-size:1.6rem; margin-bottom:.25rem; }
-h3 { font-size:1.15rem; }
-.sub { color:var(--taupe); margin-bottom:1.5rem; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); gap:1rem; }
-.book { background:var(--card); border:1px solid var(--line); border-radius:.75rem; padding:1.25rem; display:flex; flex-direction:column; }
-.booklink { text-decoration:none; color:inherit; }
-.cover { background:var(--vault); color:var(--gold); border:2px solid var(--gold); border-radius:.4rem; height:9rem; display:flex; align-items:center; justify-content:center; font-size:2.4rem; font-weight:700; letter-spacing:.05em; margin-bottom:.9rem; }
-.cover.big { height:16rem; font-size:4rem; }
-.book .tag { font-family:system-ui, sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.12em; color:var(--crimson); }
-.sample { display:inline-block; background:var(--vault); color:var(--gold); font-family:system-ui, sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.12em; padding:.2rem .5rem; border-radius:4px; vertical-align:middle; }
-.book h3 { font-size:1.2rem; margin:.4rem 0 .15rem; }
-.book .author { font-family:system-ui, sans-serif; font-size:.85rem; color:var(--taupe); }
-.book .blurb { margin-top:.5rem; font-size:.95rem; flex:1; }
-.stars { color:var(--gold); letter-spacing:.05em; }
-.reviews { font-family:system-ui, sans-serif; font-size:.8rem; color:var(--taupe); }
-.ratings { font-family:system-ui, sans-serif; font-size:.75rem; color:var(--taupe); margin-top:.5rem; }
-.buyrow { margin-top:.6rem; }
-.price { font-family:system-ui, sans-serif; font-size:1.25rem; font-weight:800; color:var(--crimson); }
-.price.soon { font-size:1rem; color:var(--taupe); }
-.list { color:var(--taupe); font-family:system-ui, sans-serif; }
-.save { background:var(--crimson); color:#fff; font-family:system-ui, sans-serif; font-size:.75rem; font-weight:700; padding:.2rem .5rem; border-radius:999px; }
-.verified { font-family:system-ui, sans-serif; font-size:.75rem; color:var(--taupe); margin-top:.25rem; }
-.note { font-size:.85rem; color:var(--taupe); margin-top:.4rem; }
-.steal { display:inline-block; margin-top:.8rem; background:var(--gold); color:#fff; font-family:system-ui, sans-serif; font-weight:700; text-decoration:none; padding:.55rem 1.1rem; border-radius:999px; text-align:center; }
-.steal:hover { background:#B45309; }
-.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:1rem; margin-top:1rem; }
-.tile { background:var(--card); border:1px solid var(--line); border-radius:.75rem; padding:1.1rem 1.25rem; text-decoration:none; display:block; }
-.tile b { display:block; font-size:1.05rem; }
-.tile span { font-family:system-ui, sans-serif; font-size:.85rem; color:var(--taupe); }
-.tile:hover { border-color:var(--gold); }
-.how { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:1rem; margin-top:2.5rem; }
-.how div { border-top:3px solid var(--gold); padding-top:.75rem; }
-.how b { font-family:system-ui, sans-serif; }
-.cta { text-align:center; margin-top:3rem; background:var(--vault); color:var(--cream); border-radius:1rem; padding:2rem 1.25rem; }
-.cta h2 { color:var(--cream); }
-.cta p { color:#E8E0D0; max-width:30rem; margin:.5rem auto 1.25rem; }
-.cta a.btn { display:inline-block; background:var(--gold); color:#fff; font-family:system-ui, sans-serif; font-weight:700; text-decoration:none; padding:.8rem 1.6rem; border-radius:999px; }
-.signup { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.75rem; margin-top:3rem; }
-.signup h2 { margin-bottom:.25rem; }
-.signup .genres { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.75rem 0; font-family:system-ui, sans-serif; font-size:.9rem; }
-.signup label { display:inline-flex; gap:.35rem; align-items:center; }
-.signup input[type=email], .signup input[type=text], .signup textarea, .signup select { font:inherit; padding:.6rem .8rem; border:1px solid #C9BFA9; border-radius:.5rem; width:100%; max-width:26rem; background:#fff; }
-.signup button, .modal button { background:var(--gold); color:#fff; font-family:system-ui, sans-serif; font-weight:700; border:0; padding:.7rem 1.4rem; border-radius:999px; cursor:pointer; font-size:1rem; margin-top:.75rem; }
-.signup .fine { font-family:system-ui, sans-serif; font-size:.8rem; color:var(--taupe); margin-top:.6rem; }
-.strip { margin-top:3rem; border-top:3px solid var(--gold); padding-top:1.5rem; }
-.strip ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); gap:.75rem; margin-top:1rem; }
-.strip li { font-family:system-ui, sans-serif; font-size:.95rem; }
-.strip li b { display:block; }
-.filters { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 1.5rem; font-family:system-ui, sans-serif; }
-.filters button, .filters select { font:inherit; padding:.5rem .9rem; border:1px solid #C9BFA9; border-radius:999px; background:#fff; cursor:pointer; }
-.filters button.on { background:var(--vault); color:var(--cream); border-color:var(--vault); }
-.hidebox { border:1px dashed #C9BFA9; border-radius:.75rem; padding:.9rem 1rem; margin-bottom:1.5rem; font-family:system-ui, sans-serif; font-size:.9rem; background:#fff; }
-.hidebox label { display:inline-flex; gap:.35rem; align-items:center; margin-right:1.25rem; }
-.offer { background:var(--card); border:1px solid var(--line); border-radius:.75rem; padding:1.1rem 1.25rem; }
-.offer b { display:block; font-size:1.05rem; }
-.offer p { font-size:.95rem; color:var(--taupe); margin-top:.25rem; }
-.offer .tbd { display:inline-block; margin-top:.5rem; font-family:system-ui, sans-serif; font-size:.75rem; font-weight:700; letter-spacing:.08em; color:var(--crimson); border:1px solid var(--crimson); border-radius:999px; padding:.2rem .6rem; }
-table.retail { border-collapse:collapse; margin-top:1rem; font-family:system-ui, sans-serif; font-size:.95rem; }
-table.retail td { padding:.5rem 1rem .5rem 0; border-bottom:1px solid var(--line); vertical-align:top; }
-table.retail td:first-child { font-weight:700; }
-footer { text-align:center; color:var(--taupe); font-size:.85rem; padding:0 1.25rem 2.5rem; }
-footer a { color:var(--ink); }
-footer .legal { font-weight:700; color:var(--ink); margin-bottom:.5rem; }
-.modal-backdrop { position:fixed; inset:0; background:rgba(26,26,30,.72); display:none; align-items:center; justify-content:center; z-index:50; padding:1rem; }
-.modal-backdrop.open { display:flex; }
-.modal { background:var(--cream); border-radius:1rem; max-width:26rem; width:100%; padding:2rem 1.75rem; position:relative; }
-.modal h2 { font-size:1.4rem; }
-.modal .x { position:absolute; top:.75rem; right:1rem; background:none; border:0; font-size:1.5rem; cursor:pointer; color:var(--taupe); margin:0; padding:.25rem .5rem; }
-.modal p { margin:.5rem 0; }
-.modal input[type=email] { font:inherit; padding:.6rem .8rem; border:1px solid #C9BFA9; border-radius:.5rem; width:100%; }
-.modal .genres { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.75rem 0; font-family:system-ui, sans-serif; font-size:.9rem; }
-.modal .fine { font-family:system-ui, sans-serif; font-size:.8rem; color:var(--taupe); margin-top:.6rem; }
-.draftnote { background:#FDE68A; border:1px solid var(--gold); border-radius:.5rem; padding:.6rem .9rem; font-family:system-ui, sans-serif; font-size:.85rem; margin-bottom:1.5rem; }
-@media (max-width: 560px) { .hero { padding:2.5rem 1rem 2rem; } main { padding:1.75rem 1rem 2.5rem; } }
-@media (max-width: 640px) { .bookdetail { grid-template-columns:1fr !important; } }
+:root{
+  --vault:#1A1A1E; --vault2:#232329; --soot:#0E0E11;
+  --cream:#FFF8E7; --paper:#FFFCF4; --gold:#C9A227; --golddeep:#7A600A;
+  --amber:#D97706; --crimson:#9B1C1C; --ink:#1F2937; --taupe:#6B6257; --line:#EADFC6;
+  --display:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --body:'Libre Caslon Text',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit}
+/* ---------- nav ---------- */
+nav{background:var(--soot);color:var(--cream);padding:.7rem 1.25rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center;justify-content:space-between;border-bottom:3px double var(--gold)}
+nav .mark{font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+nav .mark small{color:var(--cream);letter-spacing:.3em;font-size:.7rem;display:block}
+nav .links{display:flex;flex-wrap:wrap;gap:1.1rem;font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem}
+nav .links a{color:var(--cream);text-decoration:none}
+nav .links a:hover{color:var(--gold)}
+nav .links a.join{background:var(--crimson);color:#fff;padding:.35rem .9rem;border-radius:2px}
+/* ---------- poster hero ---------- */
+.hero{position:relative;background:var(--vault);color:var(--cream);overflow:hidden;text-align:center}
+.hero .rays{position:absolute;inset:0;background:repeating-conic-gradient(from -90deg at 50% 112%, rgba(201,162,39,.30) 0deg 5deg, transparent 5deg 11deg);pointer-events:none}
+.hero .inner{position:relative;padding:3rem 1.25rem 0}
+.hero .issueline{font-family:var(--display);font-weight:700;letter-spacing:.4em;text-transform:uppercase;font-size:.85rem;color:var(--gold)}
+.hero .issueline span{color:var(--cream)}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(3.4rem,12vw,7.5rem);line-height:.9;letter-spacing:.02em;margin:.6rem 0 .2rem;text-transform:uppercase}
+.hero h1 .steal{color:var(--gold)}
+.hero .strapline{font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,3.4vw,1.7rem);letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.hero .strapline em{color:var(--amber);font-style:normal}
+.hero p.sub{max-width:38rem;margin:.8rem auto 0;font-size:1.05rem;color:#E8E0D0}
+.hero .badge{display:inline-block;background:var(--crimson);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem;padding:.45rem 1rem;margin:1.4rem 0 1.6rem;border:1px solid #fff3}
+.hero .skyline{display:block;width:100%;height:auto;margin-top:.5rem}
+.hero .deco{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);height:5px;margin:0}
+/* ---------- ticker ---------- */
+.ticker{background:var(--gold);color:var(--soot);font-family:var(--display);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.9rem;padding:.55rem 1rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- sections ---------- */
+main{max-width:64rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+.secnum{font-family:var(--display);font-weight:900;font-size:.9rem;letter-spacing:.35em;color:var(--crimson);text-transform:uppercase}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1;text-transform:uppercase;letter-spacing:.02em;margin:.2rem 0 .3rem}
+h2 .gold{color:var(--golddeep)}
+.sub{color:var(--taupe);margin-bottom:1.5rem;max-width:40rem}
+.rule{height:3px;background:var(--gold);margin:0 0 1.5rem;position:relative}
+.rule:after{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--gold)}
+/* ---------- case-file cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.1rem}
+.case{background:var(--paper);border:1px solid var(--gold);outline:3px double var(--gold);outline-offset:3px;padding:1.15rem 1.25rem 1.25rem;display:flex;flex-direction:column;position:relative}
+.case .fileno{font-family:var(--display);font-weight:700;font-size:.75rem;letter-spacing:.25em;color:var(--taupe);text-transform:uppercase;display:flex;justify-content:space-between}
+.stamp{display:inline-block;border:2px solid var(--crimson);color:var(--crimson);font-family:var(--display);font-weight:900;letter-spacing:.18em;font-size:.72rem;padding:.15rem .5rem;transform:rotate(-4deg);text-transform:uppercase}
+.stamp.gold{border-color:var(--golddeep);color:var(--golddeep)}
+.plate{background:var(--vault);color:var(--gold);border:2px solid var(--gold);height:8.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:.8rem 0 .9rem;position:relative}
+.plate:before,.plate:after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--gold)}
+.plate:before{top:6px;left:6px;border-right:0;border-bottom:0}
+.plate:after{bottom:6px;right:6px;border-left:0;border-top:0}
+.plate .init{font-family:var(--display);font-weight:900;font-size:2.6rem;letter-spacing:.06em;line-height:1}
+.plate .plt{font-family:var(--display);font-weight:700;font-size:.7rem;letter-spacing:.3em;color:#E8E0D0;text-transform:uppercase;margin-top:.3rem}
+.plate.big{height:16rem}
+.plate.big .init{font-size:4.5rem}
+.case h3{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.05;text-transform:uppercase}
+.case .author{font-family:var(--display);font-weight:600;letter-spacing:.1em;font-size:.9rem;color:var(--taupe);text-transform:uppercase;margin:.15rem 0 .5rem}
+.case .blurb{font-size:.95rem;flex:1}
+.stars{color:var(--amber);letter-spacing:.05em;margin-top:.5rem}
+.reviews{font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--taupe);letter-spacing:.05em}
+.ratings{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.08em;color:var(--taupe);margin-top:.35rem;text-transform:uppercase}
+.buyrow{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.price{font-family:var(--display);font-weight:900;font-size:1.9rem;color:var(--crimson);line-height:1}
+.price.soon{font-size:1.1rem;color:var(--taupe)}
+.list{color:var(--taupe);font-family:var(--display);font-weight:600}
+.seal{display:inline-block;background:var(--crimson);color:#fff;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.1em;padding:.25rem .6rem;border-radius:999px}
+.verified{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.1em;color:var(--taupe);margin-top:.3rem;text-transform:uppercase}
+.note{font-size:.85rem;color:var(--taupe);margin-top:.4rem}
+.steal{display:block;margin-top:.9rem;background:var(--amber);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;text-align:center;padding:.65rem 1rem;font-size:1.05rem}
+.steal:hover{background:#B45309}
+.more{margin-top:1.4rem;text-align:center}
+.booklink{text-decoration:none;color:inherit;display:block}
+.booklink:hover h3{color:var(--crimson)}
+/* ---------- vault (genres) ---------- */
+.vault{background:var(--vault);color:var(--cream);margin:3rem -1.25rem 0;padding:2.5rem 1.25rem;border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
+.vault .secnum{color:var(--gold)}
+.vault h2{color:var(--cream)}
+.vault .sub{color:#CFC7B8}
+.vaultgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin-top:1.5rem}
+.vtile{display:block;text-decoration:none;text-align:center;border:1px solid var(--gold);border-radius:8rem 8rem .5rem .5rem;padding:1.6rem .8rem 1.1rem;background:var(--vault2)}
+.vtile:hover{border-color:var(--amber);background:#2A2A31}
+.vtile .num{font-family:var(--display);font-weight:900;font-size:2rem;color:var(--gold);line-height:1}
+.vtile b{display:block;font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.35rem}
+.vtile span{font-family:var(--display);font-weight:600;font-size:.85rem;color:#CFC7B8;letter-spacing:.08em}
+/* ---------- loot (dark shelf) ---------- */
+.loot{margin-top:3rem}
+.loot .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+/* ---------- wanted poster signup ---------- */
+.wanted{margin-top:3rem;background:var(--paper);border:3px double var(--ink);padding:2rem 1.5rem;text-align:center;position:relative}
+.wanted:before{content:"";position:absolute;inset:8px;border:1px solid var(--ink);pointer-events:none}
+.wanted .kicker{font-family:var(--display);font-weight:900;letter-spacing:.4em;color:var(--crimson);text-transform:uppercase;font-size:.9rem}
+.wanted h2{font-size:clamp(2.2rem,6vw,3.2rem)}
+.wanted p{max-width:32rem;margin:.5rem auto 1.25rem}
+.wanted .crew-embed{max-width:30rem;margin:0 auto;text-align:left}
+.wanted form{max-width:26rem;margin:0 auto;text-align:left}
+.wanted label{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.wanted input[type=email]{font:inherit;padding:.65rem .8rem;border:1px solid #C9BFA9;border-radius:2px;width:100%;background:#fff;margin:.3rem 0 .8rem}
+.wanted .genres{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.4rem 0 .8rem;font-family:var(--display);font-weight:600;font-size:.9rem}
+.wanted button{background:var(--crimson);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.18em;text-transform:uppercase;border:0;padding:.8rem 1.6rem;cursor:pointer;font-size:1.05rem;width:100%}
+.wanted .fine{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--taupe);letter-spacing:.06em;margin-top:.7rem;text-align:center}
+.fine{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--taupe);letter-spacing:.06em;margin-top:.7rem}
+/* ---------- break-in (authors blueprint) ---------- */
+.blueprint{margin:3rem -1.25rem 0;background:var(--soot);color:var(--cream);padding:2.5rem 1.25rem;border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
+.blueprint .secnum{color:var(--gold)}
+.blueprint h2{color:var(--cream)}
+.blueprint .sub{color:#CFC7B8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-top:1.5rem}
+.step{border:1px dashed var(--gold);padding:1.2rem}
+.step .n{font-family:var(--display);font-weight:900;font-size:2.2rem;color:var(--gold);line-height:1}
+.step b{display:block;font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;margin:.4rem 0 .3rem}
+.step p{color:#CFC7B8;font-size:.95rem}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin-top:1.5rem}
+.offer{border:1px solid #44424A;padding:1rem 1.1rem;background:var(--vault2)}
+.offer b{font-family:var(--display);font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:1.05rem}
+.offer p{color:#CFC7B8;font-size:.92rem;margin-top:.25rem}
+.tbd{display:inline-block;margin-top:.55rem;font-family:var(--display);font-weight:800;font-size:.75rem;letter-spacing:.12em;color:var(--gold);border:1px solid var(--gold);padding:.2rem .6rem;text-transform:uppercase}
+/* ---------- footer ---------- */
+footer{text-align:center;color:var(--taupe);font-size:.88rem;padding:2.5rem 1.25rem}
+footer .legal{font-family:var(--display);font-weight:800;letter-spacing:.08em;color:var(--ink);text-transform:uppercase;margin-bottom:.5rem}
+footer a{color:var(--ink)}
+.draftnote{background:#FDE68A;border:1px solid var(--gold);padding:.6rem .9rem;font-family:var(--display);font-weight:600;letter-spacing:.04em;font-size:.9rem;margin-bottom:1.5rem}
+/* ---------- heist filters (Fussy-Librarian style) ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.filters button,.filters select{font:inherit;padding:.5rem .9rem;border:1px solid var(--golddeep);border-radius:2px;background:var(--paper);cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.filters button.on{background:var(--vault);color:var(--cream);border-color:var(--vault)}
+.hidebox{border:1px dashed var(--golddeep);padding:.9rem 1rem;margin-bottom:1.5rem;font-family:var(--display);font-weight:600;font-size:.9rem;background:var(--paper)}
+.hidebox label{display:inline-flex;gap:.35rem;align-items:center;margin-right:1.25rem}
+/* ---------- book detail ---------- */
+.bookdetail{display:grid;grid-template-columns:minmax(10rem,16rem) 1fr;gap:2rem;align-items:start}
+.bookdetail .detail-author{font-family:var(--display);font-weight:600;color:var(--taupe);letter-spacing:.08em;text-transform:uppercase}
+table.retail{border-collapse:collapse;margin-top:1rem;font-family:var(--display);font-weight:600;font-size:.95rem;width:100%}
+table.retail td{padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.retail td:first-child{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+/* ---------- author submit form ---------- */
+.signup{background:var(--paper);border:1px solid var(--gold);outline:3px double var(--gold);outline-offset:3px;padding:1.75rem;margin-top:3rem}
+.signup h2{margin-bottom:.25rem}
+.signup label{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.signup input[type=email],.signup input[type=text],.signup textarea,.signup select{font:inherit;padding:.6rem .8rem;border:1px solid #C9BFA9;border-radius:2px;width:100%;max-width:26rem;background:#fff;margin:.3rem 0 .8rem}
+.signup button{background:var(--crimson);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.18em;text-transform:uppercase;border:0;padding:.8rem 1.6rem;cursor:pointer;font-size:1.05rem;margin-top:.75rem}
+/* ---------- modals (crew + placeholder) ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(14,14,17,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--paper);border:3px double var(--gold);max-width:26rem;width:100%;padding:2rem 1.75rem;position:relative}
+.modal h2{font-size:1.6rem}
+.modal .x{position:absolute;top:.75rem;right:1rem;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--taupe);margin:0;padding:.25rem .5rem;font-family:var(--display);font-weight:900}
+.modal p{margin:.5rem 0}
+.modal .fine{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--taupe);margin-top:.6rem}
+@media (max-width:560px){.hero .inner{padding:2.2rem 1rem 0}main{padding:1.75rem 1rem 2.5rem}.vault,.blueprint{margin-left:-1rem;margin-right:-1rem}}
+@media (max-width:640px){.bookdetail{grid-template-columns:1fr}}
 `;
 
-const NAV = `<nav><a class="mark" href="/">ebookcrook</a><div class="links"><a href="/heist">Today's Heist</a><a href="/free">The Loot</a><a href="/browse">Browse</a><a href="/authors">For Authors</a><a href="/about">How it works</a><a class="join" href="#" data-open-crew>Join the crew</a></div></nav>`;
+// Nav: "For Authors" -> #breakin exactly as in the v2 draft (the Break In
+// section on the homepage). On other pages the same anchor is /#breakin so
+// it still lands on the section.
+const NAV = (page) => `<nav><a class="mark" href="/">ebookcrook<small>EST. 2026 &middot; NO BOOKS STOLEN</small></a><div class="links"><a href="/heist">Today's Heist</a><a href="/free">The Loot</a><a href="/browse">Browse</a><a href="${page === "home" ? "#breakin" : "/#breakin"}">For Authors</a><a class="join" href="#" data-open-crew>Join the crew</a></div></nav>`;
 
-const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a></p><p>ebookcrook v1 draft — static preview. Logins, the daily email backend and author payments come next.</p></footer>`;
+const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a></p><p>ebookcrook — Skyline Heist. Reader logins, the daily email backend and author payments are on the way.</p></footer>`;
 
-// Crew signup is live via Substack (ebookcrook.substack.com) — the embed
-// collects the email; the old front-end-only form submitted nowhere.
-// Width 100% (not 480) so it fits the crew modal as well as the page.
 const SIGNUP_FORM = (id) => `<div class="crew-embed" id="${id}">
   <iframe src="https://ebookcrook.substack.com/embed" width="100%" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no"></iframe>
   <p class="fine">Free forever. Unsubscribe anytime.</p>
 </div>`;
-
 const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-modal="true" aria-label="Join the crew">
   <div class="modal">
     <button class="x" type="button" data-close-crew aria-label="Close">&times;</button>
@@ -621,10 +678,12 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
   });
 })();
 </script>`;
-
-// Google AdSense (ca-pub-6732133231424160) — sitewide, on every page.
 const ADSENSE = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6732133231424160"
      crossorigin="anonymous"></script>`;
+
+const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">`;
 
 function layout(title, body, page, extraHead = ADSENSE) {
   return `<!doctype html>
@@ -635,10 +694,11 @@ function layout(title, body, page, extraHead = ADSENSE) {
 <title>${esc(title)} — ebookcrook</title>
 <meta name="description" content="ebookcrook: steal-worthy ebook deals, 100% legal. Daily heists on great ebooks, free and $0.99 finds.">
 <link rel="icon" type="image/png" href="/favicon.png">
+${FONTS}
 <style>${CSS}</style>${extraHead}
 </head>
 <body data-page="${esc(page)}">
-${NAV}
+${NAV(page)}
 ${body}
 ${FOOTER}
 ${MODAL}
@@ -647,42 +707,108 @@ ${MODAL}
 }
 
 // ---------------------------------------------------------------- pages ---
+const SKYLINE = `<svg class="skyline" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <rect x="0" y="0" width="1200" height="120" fill="#1A1A1E"/>
+    <g fill="#0E0E11">
+      <rect x="20" y="55" width="70" height="65"/><rect x="110" y="30" width="60" height="90"/>
+      <rect x="190" y="60" width="90" height="60"/><rect x="300" y="15" width="55" height="105"/>
+      <rect x="375" y="50" width="80" height="70"/><rect x="475" y="35" width="60" height="85"/>
+      <rect x="555" y="65" width="95" height="55"/><rect x="670" y="20" width="55" height="100"/>
+      <rect x="745" y="55" width="85" height="65"/><rect x="850" y="40" width="60" height="80"/>
+      <rect x="930" y="60" width="90" height="60"/><rect x="1040" y="25" width="60" height="95"/>
+      <rect x="1120" y="55" width="70" height="65"/>
+    </g>
+    <g fill="#C9A227">
+      <rect x="130" y="45" width="8" height="10"/><rect x="150" y="65" width="8" height="10"/>
+      <rect x="320" y="30" width="8" height="10"/><rect x="320" y="55" width="8" height="10"/>
+      <rect x="495" y="50" width="8" height="10"/><rect x="690" y="35" width="8" height="10"/>
+      <rect x="690" y="60" width="8" height="10"/><rect x="870" y="55" width="8" height="10"/>
+      <rect x="1060" y="40" width="8" height="10"/><rect x="1060" y="65" width="8" height="10"/>
+      <rect x="40" y="70" width="8" height="10"/><rect x="770" y="70" width="8" height="10"/>
+    </g>
+    <rect x="0" y="116" width="1200" height="4" fill="#C9A227"/>
+  </svg>`;
+
+const TICKER = `<div class="ticker">Price verified 16 min ago &nbsp;&middot;&nbsp; FREE &nbsp;&middot;&nbsp; $0.99 &nbsp;&middot;&nbsp; Save up to 100% &nbsp;&middot;&nbsp; 17 deals on the table today &nbsp;&middot;&nbsp; No books were stolen</div>`;
+
+// The 8 Break In offers shown on the homepage, exactly as in the v2 draft.
+// (The full 22 offerings live on /authors.)
+const OFFERS_HOME = [
+  ["Daily email Featured Deal", "Genre-targeted, editorially curated — one book, one day, in the daily Heist email."],
+  ["Self-serve ads", "Set your own budget and bid — open to any book, no editorial gate."],
+  ["Website / front-page feature", "Your book on the front page for its promo day."],
+  ["Social media post", "Your featured book posted to our social feeds."],
+  ["Author profile + follow alerts", "Readers follow you and get new-release and preorder alerts."],
+  ["Dedicated email blast", "A whole-list solo email for one book."],
+  ["Author storefront / direct sales", "Sell print and ebook direct, keep your readers' emails, daily payouts."],
+  ["Price Drops page pin", "Extra-visibility pin on the Price Drops page."],
+];
+
+function breakInSection() {
+  return `<section class="blueprint" id="breakin">
+    <div class="secnum">04 &mdash; For authors</div>
+    <h2>Break <span style="color:var(--gold)">in</span></h2>
+    <p class="sub">Authors are practically breaking in to list here. The plan is simple, the prices aren&rsquo;t set yet — every offering is pricing TBD.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Case the joint</b><p>Look at the 22 offerings. Pick the ones that fit your book — a Featured Deal, a self-serve ad, a front-page feature, a whole-list email.</p></div>
+      <div class="step"><div class="n">2</div><b>Pick your lock</b><p>Submit your book with its price, its retailers, and its content ratings. No editorial gate on self-serve ads.</p></div>
+      <div class="step"><div class="n">3</div><b>Break in</b><p>Your book goes out to the crew. Readers steal it at a silly price, you keep the sale — and the reader.</p></div>
+    </div>
+    <div class="offers">${OFFERS_HOME.map(([t, d]) => `<div class="offer"><b>${esc(t)}</b><p>${esc(d)}</p><span class="tbd">Pricing: TBD</span></div>`).join("")}</div>
+    <p style="margin-top:1.5rem;text-align:center"><a class="steal" style="display:inline-block" href="/authors">See all 22 offerings &rarr;</a></p>
+  </section>`;
+}
+
 function homePage() {
   const featured = BOOKS.slice(0, 8);
+  const loot = BOOKS.filter((b) => b.price === 0 || b.price === 0.99).slice(0, 6);
   const body = `
 <header class="hero">
-  <div class="kicker">ebookcrook.com</div>
-  <h1>Deals so good,<br>it feels like <em>stealing.</em></h1>
-  <p>Every day, a new heist: great ebooks at silly prices, free finds, and $0.99 steals. It's not stealing. The authors still get paid.</p>
-  <span class="badge">TODAY'S HEIST IS OPEN</span>
+  <div class="rays"></div>
+  <div class="inner">
+    <div class="issueline">Heist No. 001 <span>&middot; December 4, 2026 &middot; Daily</span></div>
+    <h1>Ebook<span class="steal">crook</span></h1>
+    <div class="strapline">Deals so good, it feels like <em>stealing.</em></div>
+    <p class="sub">Every day, a new heist: great ebooks at silly prices, free finds, and $0.99 steals. It&rsquo;s not stealing. The authors still get paid.</p>
+    <span class="badge">Today&rsquo;s Heist is open</span>
+  </div>
+  ${SKYLINE}
 </header>
+${TICKER}
 <main>
-  <h2>Today's Heist</h2>
-  <p class="sub">The day's best steals — free books, $0.99 deals, and the four books launching the crew.</p>
-  <div class="grid">${featured.map(bookCard).join("")}</div>
-  <p style="margin-top:1.25rem"><a class="steal" href="/heist">See the full heist &rarr;</a></p>
+  <section id="heist">
+    <div class="secnum">01 &mdash; Case files</div>
+    <h2>Today&rsquo;s <span class="gold">Heist</span></h2>
+    <p class="sub">The day&rsquo;s best steals, filed as case files. Free books, $0.99 deals, and the four books launching the crew.</p>
+    <div class="rule"></div>
+    <div class="grid">${featured.map(bookCard).join("")}</div>
+    <p class="more"><a class="steal" style="display:inline-block" href="/heist">See the full heist &rarr;</a></p>
+  </section>
 
-  <h2 style="margin-top:3rem">Case the joint</h2>
-  <p class="sub">Browse by genre. Every shelf is a different kind of loot.</p>
-  <div class="tiles">${genreTiles()}</div>
+  <section class="loot" id="loot">
+    <div class="secnum">02 &mdash; Free &amp; $0.99</div>
+    <h2>The <span class="gold">Loot</span></h2>
+    <p class="sub">The free shelf and the $0.99 shelf. Take what you want — it&rsquo;s all legal, all above board, all practically stolen.</p>
+    <div class="rule"></div>
+    <div class="shelf">${loot.map(bookCard).join("")}</div>
+  </section>
 
-  <div class="signup">
+  <section class="vault" id="vault">
+    <div class="secnum">03 &mdash; Case the joint</div>
+    <h2>Browse the <span style="color:var(--gold)">vault</span></h2>
+    <p class="sub">Eight vaults, eight kinds of loot. Pick a door.</p>
+    <div class="vaultgrid">${genreTiles()}</div>
+  </section>
+
+  <section class="wanted" id="crew">
+    <div class="kicker">Wanted &mdash; readers</div>
     <h2>Join the crew</h2>
-    <p>Get the daily Heist in your inbox — free books and $0.99 steals, matched to what you like to read.</p>
+    <p>Get the daily Heist in your inbox — free books and $0.99 steals, matched to what you like to read. One email a day. Free forever.</p>
     ${SIGNUP_FORM("crew-inline-form")}
-  </div>
+    <p class="fine">Unsubscribe anytime. No books were stolen in the sending of this email.</p>
+  </section>
 
-  <div class="strip">
-    <h2>For authors — steal the spotlight</h2>
-    <p class="sub">Authors are practically breaking in to list here. Every offering is priced TBD for now — no price is set yet.</p>
-    <ul>
-      <li><b>Daily Featured Deal</b>Genre-targeted email placement</li>
-      <li><b>Self-serve ads</b>Your budget, your bid, no gate</li>
-      <li><b>Author profile + alerts</b>Readers follow you, hear first</li>
-      <li><b>Direct sales storefront</b>Sell direct, keep your readers</li>
-    </ul>
-    <p style="margin-top:1.25rem"><a class="steal" href="/authors">Break in &rarr;</a></p>
-  </div>
+  ${breakInSection()}
 </main>`;
   return layout("Deals so good, it feels like stealing.", body, "home");
 }
@@ -695,8 +821,10 @@ function heistPage(url) {
   const body = `
 <main>
   <div class="draftnote">Draft preview: ${BOOKS.filter((b) => !b.real).length} of these deals are SAMPLE data, marked SAMPLE on the card. The 4 launch books are real.</div>
-  <h2>Today's Heist</h2>
+  <div class="secnum">01 &mdash; Case files</div>
+  <h2>Today&rsquo;s <span class="gold">Heist</span></h2>
   <p class="sub">Every deal on the table today — free, $0.99, and under $2.99. Prices verified, savings shown, no books stolen.</p>
+  <div class="rule"></div>
   <div class="filters" id="filters">
     <button data-filter-price="all" class="${price === "" ? "on" : ""}">All deals</button>
     <button data-filter-price="free" class="${price === "free" ? "on" : ""}">FREE</button>
@@ -765,10 +893,12 @@ function freePage() {
   const cheap = BOOKS.filter((b) => b.price === 0.99);
   const body = `
 <main>
-  <h2>The Loot</h2>
+  <div class="secnum">02 &mdash; Free &amp; $0.99</div>
+  <h2>The <span class="gold">Loot</span></h2>
   <p class="sub">Free books and $0.99 steals. The shelves where the crew eats for nothing.</p>
-  <h2 style="margin-top:2rem">Free — $0.00, yours to keep</h2>
-  <div class="grid">${free.map(bookCard).join("")}</div>
+  <div class="rule"></div>
+  <h2 style="margin-top:2rem">Free &mdash; $0.00, yours to keep</h2>
+  <div class="grid" style="margin-top:1rem">${free.map(bookCard).join("")}</div>
   <h2 style="margin-top:2.5rem">$0.99 shelf</h2>
   <p class="sub">Less than a coffee. More than worth it.</p>
   <div class="grid">${cheap.map(bookCard).join("")}</div>
@@ -786,9 +916,13 @@ function browsePage() {
   }).join("");
   const body = `
 <main>
-  <h2>Case the joint</h2>
+  <div class="secnum">03 &mdash; Case the joint</div>
+  <h2>Case the <span class="gold">joint</span></h2>
   <p class="sub">Browse the whole haul by genre. Pick a shelf, find your next steal.</p>
-  <div class="tiles">${genreTiles()}</div>
+  <div class="rule"></div>
+  <section class="vault" style="margin:0 0 1rem">
+    <div class="vaultgrid" style="margin-top:0">${genreTiles()}</div>
+  </section>
   ${sections}
 </main>`;
   return layout("Browse by genre — ebookcrook", body, "browse");
@@ -812,12 +946,12 @@ function bookPage(b) {
   const body = `
 <main>
   ${sample}
-  <div style="display:grid; grid-template-columns:minmax(10rem, 16rem) 1fr; gap:2rem; align-items:start;" class="bookdetail">
+  <div class="bookdetail">
     ${coverHtml(b, true)}
     <div>
-      <span class="tag" style="font-family:system-ui, sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.12em; color:var(--crimson);">${esc(b.tag)}</span> ${b.real ? "" : '<span class="sample">SAMPLE</span>'}
+      <span class="stamp gold">${esc(b.tag)}</span> ${b.real ? "" : '<span class="stamp">SAMPLE</span>'}
       <h2 style="font-size:2rem; margin:.4rem 0 .15rem;">${esc(b.title)}</h2>
-      <div class="author" style="font-family:system-ui, sans-serif; color:var(--taupe);">by ${esc(b.author)} · ${esc(b.genre)}</div>
+      <div class="detail-author">by ${esc(b.author)} · ${esc(b.genre)}</div>
       <p style="margin-top:1rem;">${esc(b.blurb)}</p>
       ${starsHtml(b)}
       ${ratingsHtml(b)}
@@ -829,7 +963,7 @@ function bookPage(b) {
         <tr><td>Store</td><td>Link</td><td>Price</td></tr>
         ${retailRows.join("")}
       </table>
-      <p class="fine" style="font-family:system-ui, sans-serif; font-size:.8rem; color:var(--taupe); margin-top:1rem;">Buy from your favorite store. The ebook is yours to own forever. No books were stolen — every deal is a real, legal discount from the author or publisher.</p>
+      <p class="fine">Buy from your favorite store. The ebook is yours to own forever. No books were stolen — every deal is a real, legal discount from the author or publisher.</p>
       <p style="margin-top:1rem;"><a href="/heist">&larr; Back to today's heist</a></p>
     </div>
   </div>
@@ -839,29 +973,36 @@ function bookPage(b) {
 
 function authorsPage() {
   const list = (items) =>
-    `<div class="grid">${items.map(([t, d]) => `<div class="offer"><b>${esc(t)}</b><p>${esc(d)}</p><span class="tbd">PRICING: TBD</span></div>`).join("")}</div>`;
+    `<div class="offers">${items.map(([t, d]) => `<div class="offer"><b>${esc(t)}</b><p>${esc(d)}</p><span class="tbd">PRICING: TBD</span></div>`).join("")}</div>`;
   const body = `
 <main>
-  <h2>For Authors — steal the spotlight</h2>
+  <div class="secnum">04 &mdash; For authors</div>
+  <h2>For Authors &mdash; steal the <span class="gold">spotlight</span></h2>
   <p class="sub">Authors are practically breaking in to list here. Every offering below is planned for ebookcrook — and every price is TBD. No price is set yet, and none is shown here.</p>
-  <h2 style="margin-top:2rem">For readers — what your book gets</h2>
+  <div class="rule"></div>
+  <div class="steps" style="margin-top:0">
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">1</div><b>Case the joint</b><p>Look at the 22 offerings. Pick the ones that fit your book — a Featured Deal, a self-serve ad, a front-page feature, a whole-list email.</p></div>
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">2</div><b>Pick your lock</b><p>Submit your book with its price, its retailers, and its content ratings. No editorial gate on self-serve ads.</p></div>
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">3</div><b>Break in</b><p>Your book goes out to the crew. Readers steal it at a silly price, you keep the sale — and the reader.</p></div>
+  </div>
+  <h2 style="margin-top:2.5rem">For readers &mdash; what your book gets</h2>
   ${list(OFFERINGS_READERS)}
-  <h2 style="margin-top:2.5rem">For authors — what you can buy</h2>
+  <h2 style="margin-top:2.5rem">For authors &mdash; what you can buy</h2>
   ${list(OFFERINGS_AUTHORS)}
   <div class="signup">
     <h2>Break in — submit a book</h2>
-    <p>Front-end only in this draft: this form posts nowhere yet. The author dashboard and submissions backend land in v1 proper — for now, tell us about the book and we'll hold the thought.</p>
+    <p>Front-end only in this draft: this form posts nowhere yet. The author dashboard and submissions backend land next — for now, tell us about the book and we'll hold the thought.</p>
     <form class="crew-form" id="breakin-form" method="post" action="#">
       <label for="bi-title">Book title</label><br>
-      <input type="text" id="bi-title" name="title" required placeholder="Your book's title"><br><br>
+      <input type="text" id="bi-title" name="title" required placeholder="Your book's title"><br>
       <label for="bi-author">Author name</label><br>
-      <input type="text" id="bi-author" name="author" required placeholder="Your name"><br><br>
+      <input type="text" id="bi-author" name="author" required placeholder="Your name"><br>
       <label for="bi-email">Email address</label><br>
-      <input type="email" id="bi-email" name="email" required placeholder="you@example.com"><br><br>
+      <input type="email" id="bi-email" name="email" required placeholder="you@example.com"><br>
       <label for="bi-genre">Genre</label><br>
-      <select id="bi-genre" name="genre">${GENRES.map((g) => `<option>${esc(g)}</option>`).join("")}</select><br><br>
+      <select id="bi-genre" name="genre">${GENRES.map((g) => `<option>${esc(g)}</option>`).join("")}</select><br>
       <label for="bi-price">Deal price you'd like to run</label><br>
-      <input type="text" id="bi-price" name="dealPrice" placeholder="e.g. FREE or $0.99"><br><br>
+      <input type="text" id="bi-price" name="dealPrice" placeholder="e.g. FREE or $0.99"><br>
       <label for="bi-blurb">One-line pitch</label><br>
       <textarea id="bi-blurb" name="blurb" rows="3" placeholder="What makes a reader steal this one?"></textarea>
       <button type="submit">Break in</button>
@@ -875,12 +1016,14 @@ function authorsPage() {
 function aboutPage() {
   const body = `
 <main>
-  <h2>How it works</h2>
+  <div class="secnum">How it works</div>
+  <h2>How it <span class="gold">works</span></h2>
   <p class="sub">A heist you can do in daylight — and the authors still get paid.</p>
-  <div class="how">
-    <div><b>1. Case the joint</b><br>Browse today's heist by genre, price, and how much you save. Content ratings on every book, so you know what you're stealing.</div>
-    <div><b>2. Grab the loot</b><br>Buy from your favorite store — Amazon, Apple, Kobo, Barnes &amp; Noble. Free books and $0.99 steals, every day.</div>
-    <div><b>3. Join the crew</b><br>Get the daily heist in your inbox, matched to the genres you like. Free forever.</div>
+  <div class="rule"></div>
+  <div class="steps" style="margin-top:0">
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">1</div><b>Case the joint</b><p>Browse today's heist by genre, price, and how much you save. Content ratings on every book, so you know what you're stealing.</p></div>
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">2</div><b>Grab the loot</b><p>Buy from your favorite store — Amazon, Apple, Kobo, Barnes &amp; Noble. Free books and $0.99 steals, every day.</p></div>
+    <div class="step" style="border-color:var(--golddeep)"><div class="n">3</div><b>Join the crew</b><p>Get the daily heist in your inbox, matched to the genres you like. Free forever.</p></div>
   </div>
   <h2 style="margin-top:3rem">For readers</h2>
   <p>ebookcrook is free for readers. Pick your genres, get one email a day with the deals that match, save books to a wishlist and get told when their price drops. Every price is verified and timestamped, every list price struck through, so the saving is real.</p>
@@ -890,7 +1033,7 @@ function aboutPage() {
   <p>Yes. No books were stolen. Every deal is a real, legal discount from the author or publisher — free books, price drops, and limited-time promotions the author chose to run. The heist is a joke. The discounts are real.</p>
   <h2 style="margin-top:2rem">Who runs it?</h2>
   <p>ebookcrook is from <a href="https://www.3rdren.com/">Third Renaissance Books</a>, Ason Peikoff's publisher. Launch titles: Post-socialist Capitalism, Ninety-Three, Calumet K, and Monna Vanna.</p>
-  <p style="margin-top:1.5rem"><a class="steal" href="#" data-open-crew>Join the crew &rarr;</a></p>
+  <p style="margin-top:1.5rem"><a class="steal" style="display:inline-block" href="#" data-open-crew>Join the crew &rarr;</a></p>
 </main>`;
   return layout("How it works — ebookcrook", body, "about");
 }
@@ -898,9 +1041,11 @@ function aboutPage() {
 function notFoundPage(path) {
   const body = `
 <main>
-  <h2>Nothing stashed here.</h2>
+  <div class="secnum">404 &mdash; Empty vault</div>
+  <h2>Nothing <span class="gold">stashed</span> here.</h2>
   <p class="sub">No loot at <code>${esc(path)}</code> — the crew already cleaned this spot out, or it was never ours.</p>
-  <p><a class="steal" href="/">Back to today's heist &rarr;</a></p>
+  <div class="rule"></div>
+  <p><a class="steal" style="display:inline-block" href="/">Back to today's heist &rarr;</a></p>
 </main>`;
   return layout("Nothing stashed here — ebookcrook", body, "404");
 }
