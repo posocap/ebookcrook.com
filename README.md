@@ -8,7 +8,7 @@ real v1 (Supabase backend, logins, email backend, commerce) comes after.
 - **Supabase**, same pattern as peikoff.net: Supabase Auth with **FOUR
   providers (Ason, Dec 3 evening — not three): email/password, Google,
   Microsoft, GitHub** (Ason doesn't like Google much — the non-Google options
-  matter; sign-in must offer all four). **Project created Dec 3 evening: org "Third Renaissance Books" (Free), project "ebookcrook", ref `ecbqbvicfamkiahapguk`, https://ecbqbvicfamkiahapguk.supabase.co, Healthy, us-east-2, Nano, Data API enabled. Dashboard: https://supabase.com/dashboard/project/ecbqbvicfamkiahapguk. Provider setup in the dashboard is underway from the main chat — do NOT duplicate it from here.** Auth/data layer builds on this project after Ason sees the draft.
+  matter; sign-in must offer all four). **Project created Dec 3 evening: org "Third Renaissance Books" (Free), project "ebookcrook", ref `ecbqbvicfamkiahapguk`, https://ecbqbvicfamkiahapguk.supabase.co, Healthy, us-east-2, Nano, Data API enabled. Dashboard: https://supabase.com/dashboard/project/ecbqbvicfamkiahapguk. AUTH STATUS Dec 3 ~19:20 CT: email, GitHub, Microsoft ENABLED; Google BLOCKED (peikoff.net Supabase project isn't in this account — waiting on Ason for the account / Client ID + Cloud Console callback). Do NOT show Google as a working sign-in option until it lands.** Auth/data layer builds on this project after Ason sees the draft.
 - A D1 database named `ebookcrook` was created Dec 3 evening (uuid
   `b1ec0836-fdce-4e09-92ed-ed76f8643264`, verified live, 0 tables) — **HOLD:
   do NOT wire auth or data to D1**; Supabase is now the backend direction.

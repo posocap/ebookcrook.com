@@ -3,8 +3,11 @@
 // BACKEND DIRECTION (Ason, Dec 3 evening): Supabase, same pattern as
 // peikoff.net — Supabase Auth with FOUR providers: email/password, Google,
 // Microsoft, GitHub (Ason doesn't like Google much — offer all four).
-// Project "ebookcrook", ref ecbqbvicfamkiahapguk, is created; provider setup
-// in the dashboard is underway from the main chat — do NOT duplicate it.
+// Project "ebookcrook", ref ecbqbvicfamkiahapguk, is created. AUTH STATUS
+// Dec 3 ~19:20 CT: email, GitHub, Microsoft ENABLED; Google BLOCKED (the
+// peikoff.net Supabase project isn't in this account — waiting on Ason for
+// the account / Google Client ID + Cloud Console callback). Do NOT show
+// Google as a working sign-in option until it lands.
 // A D1 database named
 // "ebookcrook" was created Dec 3 evening (uuid
 // b1ec0836-fdce-4e09-92ed-ed76f8643264) — HOLD: do NOT wire auth or data to
