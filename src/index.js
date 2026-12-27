@@ -7,12 +7,13 @@
 // blueprint Break In for authors. Reader-first: Today's Heist / The Loot /
 // Browse vault / Join the Crew dominate; authors section is there but not
 // front-and-center (authors drive success, readers are what authors pay for).
-// BACKEND DIRECTION (Ason, Dec 3 evening): Supabase, same pattern as
-// peikoff.net — Supabase Auth with FOUR providers: email/password, Google,
-// Microsoft, GitHub. Project "ebookcrook", ref ecbqbvicfamkiahapguk.
-// AUTH STATUS Dec 3 ~19:20 CT: email, GitHub, Microsoft ENABLED; Google
-// BLOCKED (waiting on Ason for the Google Client ID + Cloud Console
-// callback). Do NOT show Google as a working sign-in option until it lands.
+// BACKEND (Ason, Dec 3 evening): Supabase project "ebookcrook", ref
+// ecbqbvicfamkiahapguk — its OWN user pool, never merged with peikoff.net.
+// AUTH (wired Dec 12, 2026): email magic link (primary), GitHub, Microsoft
+// (azure) ENABLED; Google OFF (Ason, Dec 3 — keep off, do not show it).
+// site_url https://ebookcrook.com; redirect allow-list ebookcrook.com/**
+// and www.ebookcrook.com/**. Built-in mailer caps at 2 emails/hour until
+// custom SMTP is set up — the login page says so plainly on rate-limit.
 // A D1 database named "ebookcrook" exists (uuid
 // b1ec0836-fdce-4e09-92ed-ed76f8643264) — HOLD: do NOT wire auth or data to
 // D1; Supabase is now the backend direction. Logins, Supabase wiring, the
@@ -45,173 +46,21 @@ const GENRES = [
 // content ratings: Book Cave style. Levels: none | mild | moderate | graphic
 // (language: none | mild | strong; sex: none | mild | explicit)
 const BOOKS = [
-
-  // ---- SAMPLE deals only (invented for the draft — always marked SAMPLE) ----
-  // Ason's TRB books were removed Dec 4, 2026 — his books are NOT for this
-  // site. Real non-TRB deals replace these samples as authors break in.
-  {
-    slug: "the-clockwork-heist",
-    title: "The Clockwork Heist",
-    author: "Mara Ellison",
-    genre: "Fantasy/Sci-Fi",
-    real: false,
-    price: 0.99,
-    listPrice: 4.99,
-    reviews: 1204,
-    stars: 4.5,
-    blurb:
-      "A thief who steals time itself takes one last job — robbing the vault where tomorrow is kept.",
-    content: { violence: "mild", language: "mild", sex: "none" },
-    verified: "16 minutes ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=The+Clockwork+Heist+Mara+Ellison",
-  },
-  {
-    slug: "the-duchess-deal",
-    title: "The Duchess Deal",
-    author: "Clara Beaumont",
-    genre: "Romance",
-    real: false,
-    price: 0.99,
-    listPrice: 2.99,
-    reviews: 892,
-    stars: 4,
-    blurb:
-      "She needs his crumbling estate. He needs her fortune. Neither of them planned on the bargain turning into something real.",
-    content: { violence: "none", language: "mild", sex: "mild" },
-    verified: "41 minutes ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=The+Duchess+Deal+Clara+Beaumont",
-  },
-  {
-    slug: "empires-of-dust",
-    title: "Empires of Dust",
-    author: "Tomas Reyes",
-    genre: "Historical Fiction",
-    real: false,
-    price: 1.99,
-    listPrice: 5.99,
-    reviews: 2107,
-    stars: 4.5,
-    blurb:
-      "Two brothers on opposite sides of a revolution that will bury the empire they grew up serving.",
-    content: { violence: "moderate", language: "mild", sex: "none" },
-    verified: "58 minutes ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=Empires+of+Dust+Tomas+Reyes",
-  },
-  {
-    slug: "how-to-steal-a-startup",
-    title: "How to Steal a Startup",
-    author: "Priya Raman",
-    genre: "Nonfiction",
-    real: false,
-    price: 0.99,
-    listPrice: 9.99,
-    reviews: 1588,
-    stars: 4.5,
-    blurb:
-      "The honest playbook for taking a good idea, making it yours, and out-executing everyone who had it first.",
-    content: { violence: "none", language: "mild", sex: "none" },
-    verified: "1 hour ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=How+to+Steal+a+Startup+Priya+Raman",
-  },
-  {
-    slug: "the-glass-meridian",
-    title: "The Glass Meridian",
-    author: "K. A. Solberg",
-    genre: "Fantasy/Sci-Fi",
-    real: false,
-    price: 2.99,
-    listPrice: 7.99,
-    reviews: 976,
-    stars: 4.5,
-    blurb:
-      "A cartographer discovers a meridian line that doesn't exist on any map — and the world on the other side of it.",
-    content: { violence: "mild", language: "none", sex: "none" },
-    verified: "2 hours ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=The+Glass+Meridian+Solberg",
-  },
-  {
-    slug: "murder-at-the-book-fair",
-    title: "Murder at the Book Fair",
-    author: "Agatha Lindqvist",
-    genre: "Mystery/Thriller",
-    real: false,
-    price: 0.99,
-    listPrice: 3.99,
-    reviews: 2210,
-    stars: 4,
-    blurb:
-      "A signed first edition goes missing, a dealer turns up dead, and the only witness is a very unhelpful cat.",
-    content: { violence: "mild", language: "mild", sex: "none" },
-    verified: "2 hours ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=Murder+at+the+Book+Fair+Lindqvist",
-  },
-  {
-    slug: "the-philosophers-heist",
-    title: "The Philosophers' Heist",
-    author: "Nadia Voss",
-    genre: "Philosophy/Economics",
-    real: false,
-    price: 0.99,
-    listPrice: 6.99,
-    reviews: 643,
-    stars: 4,
-    blurb:
-      "Five philosophers plan the perfect crime: stealing the idea of property itself — and getting away with it in broad daylight.",
-    content: { violence: "none", language: "none", sex: "none" },
-    verified: "3 hours ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=The+Philosophers+Heist+Nadia+Voss",
-  },
-  {
-    slug: "the-last-librarian",
-    title: "The Last Librarian",
-    author: "H. J. Calloway",
-    genre: "Fiction",
-    real: false,
-    price: 1.99,
-    listPrice: 4.99,
-    reviews: 2890,
-    stars: 4.5,
-    blurb:
-      "When the last library on Earth is scheduled for demolition, its librarian smuggles out one book a night — the books that matter most.",
-    content: { violence: "none", language: "none", sex: "none" },
-    verified: "4 hours ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=The+Last+Librarian+Calloway",
-  },
-  {
-    slug: "midnight-in-marrakesh",
-    title: "Midnight in Marrakesh",
-    author: "Yasmin Haddad",
-    genre: "Fiction",
-    real: false,
-    price: 0.99,
-    listPrice: 5.99,
-    reviews: 1102,
-    stars: 4,
-    blurb:
-      "A travel writer chasing a story finds herself chasing a smuggler through the medina — and neither of them is who they claim to be.",
-    content: { violence: "mild", language: "mild", sex: "mild" },
-    verified: "5 hours ago",
-    tag: "SAMPLE",
-    note: "",
-    amazon: "https://www.amazon.com/s?k=Midnight+in+Marrakesh+Yasmin+Haddad",
-  },
+  // Real top ebooks of the past 12 months (free advertising for them),
+  // prices checked Dec 19-21, 2026 against Amazon listings; mixed with
+  // Ason's own book per his Dec 21, 2026 instruction.
+  {slug:"theo-of-golden",title:"Theo of Golden",author:"Allen Levi",genre:"Literary Fiction",real:true,price:12.99,listPrice:20.00,reviews:224500,stars:4.7,blurb:"A stranger arrives in Golden and trades pencil portraits for locals' stories, changing lives through generosity.",content:{violence:"none",language:"none",sex:"none"},verified:"Dec 21, 2026",tag:"#1 BESTSELLER",note:"",amazon:"https://www.amazon.com/dp/B0FTT3XSRZ"},
+  {slug:"post-socialist-capitalism",title:"Post-socialist Capitalism",author:"Ason Peikoff",genre:"Philosophy/Economics",real:true,price:2.99,listPrice:38.95,reviews:null,stars:null,blurb:"Philosophy, politics and economics with a revolutionary tax-policy proof at the end.",content:{violence:"none",language:"none",sex:"none"},verified:"Dec 21, 2026",tag:"OUR PICK",note:"Ebook $2.99 through Dec 31, 2026.",amazon:"https://www.amazon.com/dp/B0HRHTS62T"},
+  {slug:"dear-debbie",title:"Dear Debbie",author:"Freida McFadden",genre:"Mystery/Thriller",real:true,price:4.99,listPrice:26.99,reviews:null,stars:4.2,blurb:"An advice columnist who has compiled years of wisdom decides to take justice into her own hands.",content:{violence:"moderate",language:"mild",sex:"none"},verified:"Dec 21, 2026",tag:"TOP THRILLER",note:"",amazon:"https://www.amazon.com/dp/B0FJTF5MJB"},
+  {slug:"onyx-storm",title:"Onyx Storm",author:"Rebecca Yarros",genre:"Fantasy/Sci-Fi",real:true,price:14.99,listPrice:null,reviews:347375,stars:4.6,blurb:"The Empyrean, Book 3 — dragons, war, and the fastest-selling adult novel launch in years.",content:{violence:"moderate",language:"mild",sex:"explicit"},verified:"Dec 20, 2026",tag:"ROMANTASY #1",note:"",amazon:"https://www.amazon.com/dp/B0CW1FKFB9"},
+  {slug:"the-let-them-theory",title:"The Let Them Theory",author:"Mel Robbins",genre:"Nonfiction",real:true,price:14.99,listPrice:29.99,reviews:null,stars:null,blurb:"The top-selling nonfiction book of 2025: stop wasting energy on what you can't control.",content:{violence:"none",language:"mild",sex:"none"},verified:"Dec 21, 2026",tag:"#1 NONFICTION",note:"",amazon:"https://www.amazon.com/s?k=The+Let+Them+Theory+Mel+Robbins+Kindle"},
+  {slug:"the-housemaid",title:"The Housemaid",author:"Freida McFadden",genre:"Mystery/Thriller",real:true,price:6.99,listPrice:null,reviews:1000000,stars:4.5,blurb:"The global psychological-thriller phenomenon — a housemaid, a locked attic room, and secrets.",content:{violence:"moderate",language:"mild",sex:"mild"},verified:"Dec 21, 2026",tag:"1M+ REVIEWS",note:"",amazon:"https://www.amazon.com/s?k=The+Housemaid+Freida+McFadden+Kindle"},
+  {slug:"project-hail-mary",title:"Project Hail Mary",author:"Andy Weir",genre:"Fantasy/Sci-Fi",real:true,price:14.99,listPrice:null,reviews:null,stars:4.7,blurb:"A lone astronaut wakes up with no memory on a mission to save humanity.",content:{violence:"mild",language:"mild",sex:"none"},verified:"Dec 21, 2026",tag:"SCI-FI HIT",note:"",amazon:"https://www.amazon.com/s?k=Project+Hail+Mary+Andy+Weir+Kindle"},
+  {slug:"wild-dark-shore",title:"Wild Dark Shore",author:"Charlotte McConaghy",genre:"Literary Fiction",real:true,price:13.99,listPrice:null,reviews:null,stars:null,blurb:"Family, grief, and climate change on a remote Antarctic island — Amazon editors' pick.",content:{violence:"mild",language:"mild",sex:"mild"},verified:"Dec 21, 2026",tag:"EDITORS' PICK",note:"",amazon:"https://www.amazon.com/s?k=Wild+Dark+Shore+Charlotte+McConaghy+Kindle"},
+  {slug:"atomic-habits",title:"Atomic Habits",author:"James Clear",genre:"Nonfiction",real:true,price:null,listPrice:null,reviews:null,stars:null,blurb:"Tiny changes, remarkable results — the habit-formation bestseller that won't leave the charts.",content:{violence:"none",language:"none",sex:"none"},verified:"Dec 21, 2026",tag:"EVERGREEN",note:"Check Amazon for today's Kindle price.",amazon:"https://www.amazon.com/s?k=Atomic+Habits+James+Clear+Kindle"},
+  {slug:"sunrise-on-the-reaping",title:"Sunrise on the Reaping",author:"Suzanne Collins",genre:"Fiction",real:true,price:null,listPrice:27.99,reviews:null,stars:null,blurb:"The Hunger Games prequel — Haymitch Abernathy's story, a 2025 chart-topper.",content:{violence:"moderate",language:"none",sex:"none"},verified:"Dec 21, 2026",tag:"2025 HIT",note:"Check Amazon for today's Kindle price.",amazon:"https://www.amazon.com/s?k=Sunrise+on+the+Reaping+Suzanne+Collins+Kindle"},
 ];
+
 
 // The 21 offering types from the brief (Dec 3, Permafree dropped Dec 4). Pricing is TBD everywhere —
 // no price is shown or implied for any ebookcrook offering on this site.
@@ -259,7 +108,7 @@ function savePct(b) {
 function starsHtml(b) {
   if (b.stars == null) return "";
   const full = "★".repeat(Math.round(b.stars));
-  return `<span class="stars" title="${esc(b.stars)} out of 5">${full}</span> <span class="reviews">(${esc(b.reviews.toLocaleString())} reviews)</span>`;
+  return `<span class="stars" title="${esc(b.stars)} out of 5">${full}</span> <span class="reviews">(${esc((b.reviews||0).toLocaleString())} reviews)</span>`;
 }
 function ratingsHtml(b) {
   const c = b.content;
@@ -287,7 +136,7 @@ function bookCard(b, i) {
   const n = typeof i === "number" ? i + 1 : "";
   const stamp = b.real
     ? `<span class="stamp gold">${esc(b.tag)}</span>`
-    : `<span class="stamp">SAMPLE</span>`;
+    : `<span class="stamp gold">${esc(b.tag)}</span>`;
   return `<article class="case book" data-genre="${esc(b.genre)}" data-price="${
     b.price == null ? "soon" : b.price <= 0.99 ? "099" : b.price < 2.99 ? "under299" : "over"
   }" data-violence="${esc(b.content.violence)}" data-language="${esc(b.content.language)}" data-sex="${esc(b.content.sex)}">
@@ -463,6 +312,18 @@ table.retail td:first-child{font-weight:800;text-transform:uppercase;letter-spac
 .modal .x{position:absolute;top:.75rem;right:1rem;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--taupe);margin:0;padding:.25rem .5rem;font-family:var(--display);font-weight:900}
 .modal p{margin:.5rem 0}
 .modal .fine{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--taupe);margin-top:.6rem}
+.authbox{max-width:28rem;margin:0 auto;background:var(--paper);border:1px solid var(--gold);outline:3px double var(--gold);outline-offset:3px;padding:1.75rem}
+.authbox label{font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;display:block;margin:.8rem 0 .3rem}
+.authbox input[type=email]{width:100%;padding:.7rem .8rem;border:1px solid var(--taupe);background:#fff;font-family:var(--body);font-size:1rem}
+.authbox .steal{border:0;cursor:pointer;width:100%}
+.authbox .steal[disabled]{opacity:.55;cursor:wait}
+.auth-or{text-align:center;font-family:var(--display);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin:1.1rem 0 .4rem}
+.auth-oauth{display:block;width:100%;margin-top:.6rem;background:var(--vault);color:var(--cream);border:1px solid var(--gold);font-family:var(--display);font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:.65rem 1rem;font-size:1rem;cursor:pointer}
+.auth-oauth:hover{background:#2A2A31;color:var(--gold)}
+.auth-status{margin-top:1rem;padding:.7rem .8rem;border:1px solid var(--gold);background:var(--cream);display:none}
+.auth-status.show{display:block}
+.auth-status.err{border-color:var(--crimson);color:var(--crimson)}
+.auth-fine{font-size:.85rem;color:var(--taupe);margin-top:.8rem}
 @media (max-width:560px){.hero .inner{padding:2.2rem 1rem 0}main{padding:1.75rem 1rem 2.5rem}.vault,.blueprint{margin-left:-1rem;margin-right:-1rem}}
 @media (max-width:640px){.bookdetail{grid-template-columns:1fr}}
 `;
@@ -470,7 +331,7 @@ table.retail td:first-child{font-weight:800;text-transform:uppercase;letter-spac
 // Nav: "For Authors" -> #breakin exactly as in the v2 draft (the Break In
 // section on the homepage). On other pages the same anchor is /#breakin so
 // it still lands on the section.
-const NAV = (page) => `<nav><a class="mark" href="/">ebookcrook<small>EST. 2026 &middot; NO BOOKS STOLEN</small></a><div class="links"><a href="/heist">Today's Heist</a><a href="/loot">The Loot</a><a href="/browse">Browse</a><a href="${page === "home" ? "#breakin" : "/#breakin"}">For Authors</a><a class="join" href="#" data-open-crew>Join the crew</a></div></nav>`;
+const NAV = (page) => `<nav><a class="mark" href="/">ebookcrook<small>EST. 2026 &middot; NO BOOKS STOLEN</small></a><div class="links"><a href="/heist">Today's Heist</a><a href="/loot">The Loot</a><a href="/browse">Browse</a><a href="${page === "home" ? "#breakin" : "/#breakin"}">For Authors</a><a href="/login" id="nav-auth">Sign in</a><a class="join" href="#" data-open-crew>Join the crew</a></div></nav>`;
 
 const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a></p><p>ebookcrook — Skyline Heist. Reader logins, the daily email backend and author payments are on the way.</p></footer>`;
 
@@ -478,7 +339,7 @@ const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a r
 // design (Substack's own blue styling + old icon). No form that submits
 // nowhere, no fake signup — just this notice until signup returns prettied up.
 const SIGNUP_FORM = (id) => `<div class="crew-embed" id="${id}">
-  <p class="soon-note">The daily Heist email launches soon — check back here.</p>
+  <p class="soon-note">Join free — create your account to get the daily Heist and price-drop alerts. <a href="/login"><b>Sign up / sign in &rarr;</b></a></p>
 </div>`;
 const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-modal="true" aria-label="Join the crew">
   <div class="modal">
@@ -524,6 +385,178 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">`;
 
+
+// ---------------------------------------------------------------- auth ---
+// Supabase Auth, ebookcrook's own project/user pool. Publishable key is
+// public by design (row-level security is the boundary). No Google (off).
+const SUPABASE_URL = "https://ecbqbvicfamkiahapguk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UzITQxPrZOohONxP6P4Rgg_GsEhsQ2N";
+const AUTH_SCRIPT = `<script>
+(function () {
+  var SB = "${SUPABASE_URL}";
+  var KEY = "${SUPABASE_PUBLISHABLE_KEY}";
+  var STORE = "ebookcrook-session";
+  function status(msg, isErr) {
+    var el = document.getElementById("auth-status");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "auth-status show" + (isErr ? " err" : "");
+  }
+  function save(sess) { try { localStorage.setItem(STORE, JSON.stringify(sess)); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; } }
+  function clear() { try { localStorage.removeItem(STORE); } catch (e) {} }
+  function headers(token) {
+    var h = { "apikey": KEY, "Content-Type": "application/json" };
+    h["Authorization"] = "Bearer " + (token || KEY);
+    return h;
+  }
+  function friendly(err, fallback) {
+    var m = (err && (err.msg || err.message || err.error_description || err.error)) || "";
+    if (/rate limit|too many|429/i.test(m) || (err && err.code === 429)) {
+      return "Too many sign-in emails right now — our mailer only allows a few per hour. Wait a bit and try again, or use GitHub or Microsoft below.";
+    }
+    if (/invalid.*email|unable to validate email/i.test(m)) return "That email address does not look valid — check it and try again.";
+    if (/expired|otp_expired/i.test(m)) return "That sign-in link has expired or was already used. Request a fresh one below.";
+    return m || fallback;
+  }
+  function paintNav(sess) {
+    var a = document.getElementById("nav-auth");
+    if (!a) return;
+    if (sess && sess.user && sess.user.email) {
+      a.textContent = sess.user.email;
+      a.href = "/login";
+      a.title = "Your account — sign out";
+    } else {
+      a.textContent = "Sign in";
+      a.href = "/login";
+    }
+    var box = document.getElementById("signed-in-box");
+    var formBox = document.getElementById("sign-in-box");
+    if (box && formBox) {
+      if (sess) {
+        box.style.display = "block";
+        formBox.style.display = "none";
+        var who = document.getElementById("signed-in-who");
+        if (who) who.textContent = (sess.user && sess.user.email) || "your account";
+      } else {
+        box.style.display = "none";
+        formBox.style.display = "block";
+      }
+    }
+  }
+  function fetchUser(sess) {
+    return fetch(SB + "/auth/v1/user", { headers: headers(sess.access_token) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (u) { if (u) { sess.user = u; save(sess); } paintNav(sess); return sess; })
+      .catch(function () { paintNav(sess); return sess; });
+  }
+  function refresh(sess) {
+    return fetch(SB + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST", headers: headers(),
+      body: JSON.stringify({ refresh_token: sess.refresh_token })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.d.access_token) { clear(); paintNav(null); return null; }
+        var next = { access_token: x.d.access_token, refresh_token: x.d.refresh_token,
+          expires_at: Date.now() + (x.d.expires_in || 3600) * 1000, user: x.d.user || sess.user };
+        save(next); paintNav(next); return next;
+      }).catch(function () { paintNav(sess); return sess; });
+  }
+  // 1) Tokens / errors arriving in the URL fragment (magic link, OAuth).
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+  var query = new URLSearchParams(location.search);
+  var errDesc = hash.get("error_description") || query.get("error_description") || hash.get("error") || query.get("error");
+  if (hash.get("access_token")) {
+    var sess = { access_token: hash.get("access_token"), refresh_token: hash.get("refresh_token"),
+      expires_at: Date.now() + (parseInt(hash.get("expires_in") || "3600", 10)) * 1000, user: null };
+    save(sess);
+    history.replaceState(null, "", location.pathname);
+    fetchUser(sess).then(function () { status("You are signed in. Happy stealing — legally, of course."); });
+  } else if (errDesc) {
+    history.replaceState(null, "", location.pathname);
+    status(friendly({ message: errDesc.replace(/\+/g, " ") }, "Sign-in did not work. Try again below."), true);
+    paintNav(load());
+  } else {
+    var cur = load();
+    if (cur && cur.expires_at && cur.expires_at < Date.now() + 60000 && cur.refresh_token) refresh(cur);
+    else paintNav(cur);
+  }
+  // 2) Magic link form.
+  var form = document.getElementById("magic-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("magic-email").value.trim();
+    var btn = document.getElementById("magic-btn");
+    if (!email) { status("Enter your email address first.", true); return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    var redirect = location.origin + "/auth/callback";
+    fetch(SB + "/auth/v1/otp?redirect_to=" + encodeURIComponent(redirect), {
+      method: "POST", headers: headers(),
+      body: JSON.stringify({ email: email, create_user: true })
+    }).then(function (r) {
+      return r.text().then(function (t) { var d = {}; try { d = JSON.parse(t); } catch (e2) {} return { ok: r.ok, status: r.status, d: d }; });
+    }).then(function (x) {
+      btn.disabled = false; btn.textContent = "Email me a sign-in link";
+      if (x.ok) status("Check your inbox — we sent a sign-in link to " + email + ". It expires shortly and works once. No password needed.");
+      else status(friendly(x.d, "We could not send the sign-in email. Try GitHub or Microsoft below."), true);
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "Email me a sign-in link";
+      status("Network hiccup — we could not reach the sign-in service. Try again, or use GitHub or Microsoft below.", true);
+    });
+  });
+  // 3) OAuth buttons (GitHub / Microsoft only).
+  document.querySelectorAll("[data-oauth]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var redirect = location.origin + "/auth/callback";
+      location.href = SB + "/auth/v1/authorize?provider=" + btn.getAttribute("data-oauth") +
+        "&redirect_to=" + encodeURIComponent(redirect);
+    });
+  });
+  // 4) Sign out.
+  document.querySelectorAll("[data-signout]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cur = load();
+      var done = function () { clear(); paintNav(null); status("Signed out. See you at the next heist."); };
+      if (!cur) { done(); return; }
+      fetch(SB + "/auth/v1/logout", { method: "POST", headers: headers(cur.access_token) })
+        .then(done).catch(done);
+    });
+  });
+})();
+</script>`;
+
+function loginPage() {
+  const body = `
+<main>
+  <div class="secnum">Readers first</div>
+  <h2>Sign <span class="gold">in</span></h2>
+  <p class="sub">One account for ebookcrook — readers and authors alike. No password to remember: we email you a sign-in link.</p>
+  <div class="rule"></div>
+  <div class="authbox">
+    <div id="sign-in-box">
+      <form id="magic-form">
+        <label for="magic-email">Email address</label>
+        <input type="email" id="magic-email" name="email" autocomplete="email" required placeholder="you@example.com">
+        <button class="steal" id="magic-btn" type="submit">Email me a sign-in link</button>
+      </form>
+      <div class="auth-or">or</div>
+      <button class="auth-oauth" type="button" data-oauth="github">Continue with GitHub</button>
+      <button class="auth-oauth" type="button" data-oauth="azure">Continue with Microsoft</button>
+      <p class="auth-fine">New here? The same link creates your account. Sign-in emails are limited to a few per hour, so if one does not arrive, wait a bit — or use GitHub or Microsoft.</p>
+    </div>
+    <div id="signed-in-box" style="display:none">
+      <p><strong>You are signed in</strong> as <span id="signed-in-who">your account</span>.</p>
+      <p class="auth-fine">Grab today&rsquo;s heist, then come back tomorrow for the next one.</p>
+      <a class="steal" href="/heist">Today&rsquo;s Heist</a>
+      <button class="auth-oauth" type="button" data-signout>Sign out</button>
+    </div>
+    <div class="auth-status" id="auth-status" role="status" aria-live="polite"></div>
+  </div>
+</main>`;
+  return layout("Sign in", body, "login");
+}
+
+
 function layout(title, body, page, extraHead = ADSENSE) {
   return `<!doctype html>
 <html lang="en">
@@ -541,6 +574,7 @@ ${NAV(page)}
 ${body}
 ${FOOTER}
 ${MODAL}
+${AUTH_SCRIPT}
 </body>
 </html>`;
 }
@@ -659,7 +693,7 @@ function heistPage(url) {
   const cards = BOOKS.map(bookCard).join("");
   const body = `
 <main>
-  <div class="draftnote">Draft preview: all ${BOOKS.length} deals here are SAMPLE data, marked SAMPLE on the card. Real deals replace them as authors break in.</div>
+  <div class="draftnote">Real books, real prices checked Dec 2026 — the top ebooks of the past 12 months, free advertising for their authors. Prices change; Amazon shows the final price.</div>
   <div class="secnum">01 &mdash; Case files</div>
   <h2>Today&rsquo;s <span class="gold">Heist</span></h2>
   <p class="sub">Every deal on the table today — $0.99 and under $2.99. Prices verified, savings shown, no books stolen.</p>
@@ -764,7 +798,7 @@ function browsePage() {
 }
 
 function bookPage(b) {
-  const sample = `<p class="draftnote">SAMPLE BOOK — invented for this draft preview. Not a real book, not a real deal.</p>`;
+  const sample = ``;
   const retailRows = [];
   if (b.amazon) {
     retailRows.push(`<tr><td>Amazon</td><td><a href="${esc(b.amazon)}">${esc(b.amazonLabel || "Find it on Amazon (search)")}</a></td><td>${b.price == null ? "Price coming soon" : money(b.price)}</td></tr>`);
@@ -782,7 +816,7 @@ function bookPage(b) {
   <div class="bookdetail">
     ${coverHtml(b, true)}
     <div>
-      <span class="stamp">SAMPLE</span>
+      <span class="stamp gold">${esc(b.tag)}</span>
       <h2 style="font-size:2rem; margin:.4rem 0 .15rem;">${esc(b.title)}</h2>
       <div class="detail-author">by ${esc(b.author)} · ${esc(b.genre)}</div>
       <p style="margin-top:1rem;">${esc(b.blurb)}</p>
@@ -911,7 +945,47 @@ export default {
     if (path === "/favicon.png" || path === "/favicon.ico") {
       return faviconResponse();
     }
+    if (path === "/sitemap.xml") {
+      const urls = ["/", "/heist", "/loot", "/browse", "/authors", "/about", ...BOOKS.map((b) => "/book/" + b.slug)];
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => "  <url><loc>https://www.ebookcrook.com" + u + "</loc></url>").join("\n") + "\n</urlset>\n";
+      return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    }
+    if (path === "/robots.txt") {
+      return new Response("User-agent: *\nAllow: /\n\nSitemap: https://www.ebookcrook.com/sitemap.xml\n", { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    }
+    if (path === "/638b0ac5f2dd83a33ad7b0a27335cd84.txt") {
+      return new Response("638b0ac5f2dd83a33ad7b0a27335cd84", { headers: { "content-type": "text/plain; charset=utf-8" } });
+    }
     // AdSense ads.txt: authorizes our publisher ID so AdSense can show ads.
+    if (path === "/rss.xml" || path === "/feed.xml" || path === "/feed") {
+      try {
+        const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const real = (typeof BOOKS !== "undefined" && Array.isArray(BOOKS) ? BOOKS : []).filter((b) => b && b.real);
+        let items;
+        if (real.length) {
+          items = real.map((b) => {
+            const link = "https://www.ebookcrook.com/book/" + b.slug;
+            const price = b.price != null ? " $" + Number(b.price).toFixed(2) + (b.listPrice != null ? " (list $" + Number(b.listPrice).toFixed(2) + ")" : "") + "." : "";
+            const desc = (b.author ? "by " + b.author + ". " : "") + (b.blurb || "") + price + (b.note ? " " + b.note : "");
+            return "    <item><title>" + esc(b.title) + "</title><link>" + esc(link) + "</link><guid isPermaLink=\"true\">" + esc(link) + "</guid><description>" + esc(desc.trim()) + "</description>" + (b.genre ? "<category>" + esc(b.genre) + "</category>" : "") + "</item>";
+          });
+        } else {
+          const pages = [
+            ["Today's Heist", "https://www.ebookcrook.com/", "Daily ebook deals, readers first. Steal-worthy ebook deals, 100% legal."],
+            ["Today's Heist - all deals", "https://www.ebookcrook.com/heist", "The day's ebook deals, filed as case files."],
+            ["The Loot", "https://www.ebookcrook.com/loot", "Discount ebook deals on ebookcrook.com."],
+            ["Browse the vault", "https://www.ebookcrook.com/browse", "Browse ebook deals by genre."],
+            ["For Authors", "https://www.ebookcrook.com/authors", "Author offerings on ebookcrook.com. Pricing is TBD."],
+            ["About ebookcrook", "https://www.ebookcrook.com/about", "About ebookcrook.com and its daily ebook deals."]
+          ];
+          items = pages.map((p) => "    <item><title>" + esc(p[0]) + "</title><link>" + esc(p[1]) + "</link><guid isPermaLink=\"true\">" + esc(p[1]) + "</guid><description>" + esc(p[2]) + "</description></item>");
+        }
+        const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>ebookcrook.com</title>\n    <link>https://ebookcrook.com/</link>\n    <atom:link href="https://www.ebookcrook.com/rss.xml" rel="self" type="application/rss+xml" />\n    <description>Daily ebook deals, readers first: steal-worthy ebook deals, 100% legal.</description>\n    <language>en-us</language>\n    <lastBuildDate>' + new Date().toUTCString() + '</lastBuildDate>\n' + items.join("\n") + '\n  </channel>\n</rss>\n';
+        return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      } catch (e) {
+        return new Response("RSS feed temporarily unavailable.\n", { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } });
+      }
+    }
     if (path === "/ads.txt") {
       return new Response("google.com, pub-6732133231424160, DIRECT, f08c47fec0942fa0\n", { headers: { "content-type": "text/plain", "cache-control": "public, max-age=3600" } });
     }
@@ -919,6 +993,10 @@ export default {
     if (path === "/free") {
       url.pathname = "/loot";
       return Response.redirect(url.toString(), 301);
+    }
+    // Books retired in the Dec 24 2026 relaunch: send their old URLs to /browse.
+    if (/^\/book\/(the-clockwork-heist|the-duchess-deal|empires-of-dust|how-to-steal-a-startup|the-glass-meridian|murder-at-the-book-fair|the-philosophers-heist|the-last-librarian|midnight-in-marrakesh)$/.test(path)) {
+      return Response.redirect("https://www.ebookcrook.com/browse", 301);
     }
     let html;
     let status = 200;
@@ -942,9 +1020,14 @@ export default {
       html = authorsPage();
     } else if (path === "/about") {
       html = aboutPage();
+    } else if (path === "/login" || path === "/auth/callback" || path === "/account") {
+      html = loginPage();
     } else {
       html = notFoundPage(path);
       status = 404;
+    }
+    if (status === 200 && !html.includes('rel="canonical"')) {
+      html = html.replace("</head>", '<link rel="canonical" href="https://www.ebookcrook.com' + esc(path) + '">\n</head>');
     }
     return new Response(html, { status, headers: HTML_HEADERS });
   },
