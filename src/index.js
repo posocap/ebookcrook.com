@@ -333,7 +333,7 @@ table.retail td:first-child{font-weight:800;text-transform:uppercase;letter-spac
 // it still lands on the section.
 const NAV = (page) => `<nav><a class="mark" href="/">ebookcrook<small>EST. 2026 &middot; NO BOOKS STOLEN</small></a><div class="links"><a href="/heist">Today's Heist</a><a href="/loot">The Loot</a><a href="/browse">Browse</a><a href="${page === "home" ? "#breakin" : "/#breakin"}">For Authors</a><a href="/login" id="nav-auth">Sign in</a><a class="join" href="#" data-open-crew>Join the crew</a></div></nav>`;
 
-const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a> &middot; For authors: <a href="https://authorpreflight.com/">Author Preflight</a> &middot; <a href="https://submit1x.com/">Submit1x</a> &middot; <a href="https://www.peikoffagency.com/">Peikoff Literary Agency</a></p><p>ebookcrook — Skyline Heist. Reader logins, the daily email backend and author payments are on the way.</p></footer>`;
+const FOOTER = `<footer><p class="legal">No books were stolen. Every deal is a real, legal discount from the author or publisher.</p><p>&copy; 2026 Ason Peikoff &middot; <a href="https://peikoff.net/">peikoff.net</a> &middot; <a href="https://postsocialist.com/">Post-socialist Press</a> &middot; <a href="https://www.3rdren.com/">Third Renaissance Books</a> &middot; For authors: <a href="https://authorpreflight.com/">Author Preflight</a> &middot; <a href="https://submit1x.com/">Submit1x</a> &middot; <a href="https://www.peikoffagency.com/">Peikoff Literary Agency</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/contact">Contact</a></p><p>ebookcrook — Skyline Heist.</p></footer>`;
 
 // Signup paused Dec 4, 2026 (Ason): the Substack embed clashed with the
 // design (Substack's own blue styling + old icon). No form that submits
@@ -372,7 +372,7 @@ const MODAL = `<div class="modal-backdrop" id="crew-modal" role="dialog" aria-mo
   document.querySelectorAll('.crew-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      form.outerHTML = '<p><strong>You\u2019re in the crew \u2014 the first Heist lands tomorrow morning.</strong></p><p class="fine">Draft note: this signup goes nowhere yet. The daily-email backend (Supabase) lands after Ason sees the draft.</p>';
+      form.outerHTML = '<p><strong>You\u2019re in the crew \u2014 the first Heist lands tomorrow morning.</strong></p><p class="fine">Daily email signup is not open yet. Write to <a href="mailto:contact@ebookcrook.com">contact@ebookcrook.com</a>.</p>';
       setTimeout(closeModal, 4000);
     });
   });
@@ -859,7 +859,7 @@ function authorsPage() {
   <div class="signup">
     <h2>Break in — submit a book</h2>
     <p>Front-end only in this draft: this form posts nowhere yet. The author dashboard and submissions backend land next — for now, tell us about the book and we'll hold the thought.</p>
-    <form class="crew-form" id="breakin-form" method="post" action="#">
+    <form class="crew-form" id="breakin-form" method="post" action="mailto:contact@ebookcrook.com" enctype="text/plain">
       <label for="bi-title">Book title</label><br>
       <input type="text" id="bi-title" name="title" required placeholder="Your book's title"><br>
       <label for="bi-author">Author name</label><br>
@@ -873,7 +873,7 @@ function authorsPage() {
       <label for="bi-blurb">One-line pitch</label><br>
       <textarea id="bi-blurb" name="blurb" rows="3" placeholder="What makes a reader steal this one?"></textarea>
       <button type="submit">Break in</button>
-      <p class="fine">Draft note: this submission goes nowhere yet — no backend in the static draft. Pricing for every offering above is TBD.</p>
+      <p class="fine">Questions about listing a book? Email <a href="mailto:contact@ebookcrook.com">contact@ebookcrook.com</a>.</p>
     </form>
   </div>
 </main>`;
@@ -918,6 +918,21 @@ function notFoundPage(path) {
 }
 
 // ---------------------------------------------------------------- router --
+function privacyPage() {
+  const body = `<main><div style="max-width:760px;margin:0 auto;padding:2rem 1.2rem">
+<h1>Privacy</h1><p>Last updated December 27, 2026. ebookcrook.com is run by Ason Peikoff.</p>
+<h2>What we collect</h2><p>If you sign in, our authentication provider, Supabase, processes your email address and, with GitHub or Microsoft sign-in, the basic profile that provider shares. Your session is kept in your browser's local storage. If you email us, we keep the message to answer it.</p>
+<h2>Advertising and cookies</h2><p>We use Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's advertising cookies enable it and its partners to do this. You can opt out of personalized advertising at <a href="https://adssettings.google.com/">Google Ads Settings</a> or <a href="https://www.aboutads.info/">aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+<h2>Other services</h2><p>Cloudflare hosts the site and processes technical request data such as IP addresses. Linked booksellers have their own policies.</p>
+<h2>Your choices</h2><p>To ask for your data or have it deleted, email <a href="mailto:contact@ebookcrook.com">contact@ebookcrook.com</a>.</p></div></main>`;
+  return layout("Privacy", body, "privacy");
+}
+
+function contactPage() {
+  const body = `<main><div style="max-width:760px;margin:0 auto;padding:2rem 1.2rem"><h1>Contact</h1><p>Readers, authors and publishers: email <a href="mailto:contact@ebookcrook.com">contact@ebookcrook.com</a>.</p></div></main>`;
+  return layout("Contact", body, "contact");
+}
+
 const HTML_HEADERS = {
   "content-type": "text/html; charset=utf-8",
   "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
@@ -946,7 +961,7 @@ export default {
       return faviconResponse();
     }
     if (path === "/sitemap.xml") {
-      const urls = ["/", "/heist", "/loot", "/browse", "/authors", "/about", ...BOOKS.map((b) => "/book/" + b.slug)];
+      const urls = ["/", "/heist", "/loot", "/browse", "/authors", "/about", "/privacy", "/contact", ...BOOKS.map((b) => "/book/" + b.slug)];
       const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => "  <url><loc>https://www.ebookcrook.com" + u + "</loc></url>").join("\n") + "\n</urlset>\n";
       return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
     }
@@ -1018,6 +1033,10 @@ export default {
       }
     } else if (path === "/authors") {
       html = authorsPage();
+    } else if (path === "/privacy") {
+      html = privacyPage();
+    } else if (path === "/contact") {
+      html = contactPage();
     } else if (path === "/about") {
       html = aboutPage();
     } else if (path === "/login" || path === "/auth/callback" || path === "/account") {

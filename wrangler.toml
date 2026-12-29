@@ -2,7 +2,7 @@ name = "ebookcrook-com"
 main = "src/index.js"
 compatibility_date = "2026-12-03"
 
-# src/index.js mirrors production (deployed by API; this repo is not auto-built).
+# Cloudflare builds and deploys this repo on every push to main.
 # A D1 database named "ebookcrook" exists (uuid
 # b1ec0836-fdce-4e09-92ed-ed76f8643264) — HOLD: do NOT add a D1 binding or
 # wire anything to it; Supabase is the backend direction.
