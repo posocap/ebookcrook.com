@@ -966,7 +966,7 @@ export default {
       return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
     }
     if (path === "/robots.txt") {
-      return new Response("User-agent: *\nAllow: /\n\nSitemap: https://www.ebookcrook.com/sitemap.xml\n", { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      return new Response("User-agent: *\nAllow: /\nDisallow: /auth/\n\nSitemap: https://www.ebookcrook.com/sitemap.xml\n", { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     }
     if (path === "/638b0ac5f2dd83a33ad7b0a27335cd84.txt") {
       return new Response("638b0ac5f2dd83a33ad7b0a27335cd84", { headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -995,7 +995,7 @@ export default {
           ];
           items = pages.map((p) => "    <item><title>" + esc(p[0]) + "</title><link>" + esc(p[1]) + "</link><guid isPermaLink=\"true\">" + esc(p[1]) + "</guid><description>" + esc(p[2]) + "</description></item>");
         }
-        const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>ebookcrook.com</title>\n    <link>https://ebookcrook.com/</link>\n    <atom:link href="https://www.ebookcrook.com/rss.xml" rel="self" type="application/rss+xml" />\n    <description>Daily ebook deals, readers first: steal-worthy ebook deals, 100% legal.</description>\n    <language>en-us</language>\n    <lastBuildDate>' + new Date().toUTCString() + '</lastBuildDate>\n' + items.join("\n") + '\n  </channel>\n</rss>\n';
+        const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>ebookcrook.com</title>\n    <link>https://www.ebookcrook.com/</link>\n    <atom:link href="https://www.ebookcrook.com/rss.xml" rel="self" type="application/rss+xml" />\n    <description>Daily ebook deals, readers first: steal-worthy ebook deals, 100% legal.</description>\n    <language>en-us</language>\n    <lastBuildDate>' + new Date().toUTCString() + '</lastBuildDate>\n' + items.join("\n") + '\n  </channel>\n</rss>\n';
         return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
       } catch (e) {
         return new Response("RSS feed temporarily unavailable.\n", { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -1013,9 +1013,12 @@ export default {
     if (/^\/book\/(the-clockwork-heist|the-duchess-deal|empires-of-dust|how-to-steal-a-startup|the-glass-meridian|murder-at-the-book-fair|the-philosophers-heist|the-last-librarian|midnight-in-marrakesh)$/.test(path)) {
       return Response.redirect("https://www.ebookcrook.com/browse", 301);
     }
+    if (path === "/index.html") {
+      return Response.redirect("https://www.ebookcrook.com/", 301);
+    }
     let html;
     let status = 200;
-    if (path === "/" || path === "/index.html") {
+    if (path === "/") {
       html = homePage();
     } else if (path === "/heist") {
       html = heistPage(url);
@@ -1044,6 +1047,10 @@ export default {
     } else {
       html = notFoundPage(path);
       status = 404;
+    }
+    // Sign-in screens share one page: keep them out of the index.
+    if (path === "/login" || path === "/auth/callback" || path === "/account") {
+      html = html.replace("</head>", '<meta name="robots" content="noindex,follow">\n<link rel="canonical" href="https://www.ebookcrook.com/login">\n</head>');
     }
     if (status === 200 && !html.includes('rel="canonical"')) {
       html = html.replace("</head>", '<link rel="canonical" href="https://www.ebookcrook.com' + esc(path) + '">\n</head>');
